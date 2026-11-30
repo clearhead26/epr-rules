@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0F4C4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="EPR Rules">
+<title>EPR Rules Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, official reference tool – like a well-bound gazette in your pocket
+   IDEA: a pocket rulebook: tabbed sections, numbered rules, margin notes
+   PICTURE: the working app itself (search, reader) fills the screen
+   COLOUR and TYPE: teal / navy / maroon / brown accents on white; Source Serif 4 for rule text, Inter for UI
+   LAYOUT: one phone-width column, sticky bottom tabs, sheets slide up from the bottom */
+:root{color-scheme:light;--bg:#F6F7F5;--sf:#FFFFFF;--sf2:#F1F3F2;--ink:#16202A;--mut:#55626F;--bd:#E2E6E4;--bd2:#D5DBD8;
+--hd:#0F4C4A;--hd2:#0B3B39;--pill:#1E6B67;--tint:#E6F1EF;--ln:#0F6E6A;--hm:#CDE5E2;--hl:#FFF3C4;--mk:#FCE3A2;--warn:#FBF1DC;--warnt:#6B4A12;--del:#A33A2C;--fs:16px;--lh:1.6}
+:root[data-acc=navy]{--hd:#1F3A68;--hd2:#162B4F;--pill:#2D4C80;--tint:#E7ECF5;--ln:#24508F;--hm:#D3DDEE}
+:root[data-acc=maroon]{--hd:#6E2433;--hd2:#561B27;--pill:#83384A;--tint:#F5E8EA;--ln:#8A2E40;--hm:#F0D6DB}
+:root[data-acc=green]{--hd:#2E5E2A;--hd2:#234A20;--pill:#3E7539;--tint:#E8F1E6;--ln:#2F6B2A;--hm:#D2E5CE}
+:root[data-acc=indigo]{--hd:#3B3A7A;--hd2:#2D2C60;--pill:#504F96;--tint:#ECEBF7;--ln:#4644A0;--hm:#D9D8F0}
+:root[data-acc=plum]{--hd:#5E2A5C;--hd2:#4A2048;--pill:#763A73;--tint:#F3E8F2;--ln:#7A3577;--hm:#EAD3E8}
+:root[data-acc=slate]{--hd:#36434F;--hd2:#29343E;--pill:#4B5B69;--tint:#E9EEF2;--ln:#3E5568;--hm:#D5DEE6}
+:root[data-acc=ocean]{--hd:#0D5A80;--hd2:#0A4766;--pill:#1C709A;--tint:#E4F1F8;--ln:#0F6A98;--hm:#CDE4F0}
+:root[data-acc=rust]{--hd:#8A3B12;--hd2:#6E2F0E;--pill:#A04E22;--tint:#F8EBE3;--ln:#9A4515;--hm:#F0D8C8}
+:root[data-acc=olive]{--hd:#525A1E;--hd2:#404717;--pill:#686F2E;--tint:#F0F1E2;--ln:#5C6420;--hm:#E1E4C8}
+:root[data-acc=charcoal]{--hd:#2B2B2B;--hd2:#1E1E1E;--pill:#444;--tint:#EDEDED;--ln:#333;--hm:#D9D9D9}
+:root[data-acc=brown]{--hd:#6B4513;--hd2:#53350E;--pill:#80592A;--tint:#F4ECE1;--ln:#8A5A1A;--hm:#EFDFC9}
+:root[data-mode=dark]{color-scheme:dark;--bg:#12171C;--sf:#1C232A;--sf2:#262E36;--ink:#E8ECEF;--mut:#A3AEB8;--bd:#2C353E;--bd2:#3A444E;
+--hd:#1C232A;--hd2:#12171C;--pill:#2C353E;--tint:#1F3A3A;--ln:#6CCBC1;--hm:#A3AEB8;--hl:#4A4220;--mk:#6B5A1E;--warn:#3A3020;--warnt:#E8D3A6;--del:#F08A7C}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ln)}
+#app{max-width:520px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative}
+@media(min-width:560px){#app{border-left:1px solid var(--bd);border-right:1px solid var(--bd)}}
+.view{flex:1;padding-bottom:84px}
+.top{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;align-items:center;gap:4px}
+.top h1{font:600 18px/1.25 "Source Serif 4",serif;margin:0;flex:1}
+.top .crumb{flex:1;font-size:13px;color:var(--mut);display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top .crumb::-webkit-scrollbar{display:none}.crumb .cr{border:0;background:none;color:var(--ln);font:600 13px Inter,sans-serif;padding:10px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:none}.crumb .sep{padding:0 2px;flex:none}.crumb .cur{padding:0 4px;flex:none}
+.ib{width:44px;height:44px;flex:none;border:0;background:transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);text-decoration:none}
+.ib:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ln);outline-offset:2px}
+.ib svg,.ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:var(--hd);color:#fff;padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+:root[data-mode=dark] .hero{color:var(--ink)}:root[data-mode=dark] .hero .field{background:var(--sf2)}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.brand small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--hm)}
+.brand b{font:600 23px "Source Serif 4",serif}
+.badge{font-size:11px;background:var(--pill);padding:5px 9px;border-radius:999px}
+.seg{display:flex;gap:4px;background:var(--hd2);padding:4px;border-radius:12px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:inherit;font-weight:600;cursor:pointer;padding:0 6px}
+.seg button.on{background:#fff;color:var(--hd)}
+:root[data-mode=dark] .seg button.on{background:var(--ink);color:var(--bg)}
+.seg.light{background:var(--sf2)}.seg.light button{color:var(--ink)}.seg.light button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px #0002}
+.lbl{font-size:12px;color:var(--hm)}
+.field{width:100%;height:48px;border:0;border-radius:12px;padding:0 14px;font-size:16px;background:var(--sf);color:var(--ink)}
+.field.bd{border:1px solid var(--bd2)}
+select.field{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2355626F' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.row{display:flex;gap:8px;align-items:center}
+.go{width:64px;height:48px;flex:none;border:0;border-radius:12px;background:#fff;color:var(--hd);font-weight:700;cursor:pointer}
+:root[data-mode=dark] .go{background:var(--ln);color:#0E1A1A}
+.sec{padding:16px 16px 0}
+.h3{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.h3 button{border:0;background:none;color:var(--ln);font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--bd2);background:var(--sf);cursor:pointer;font-size:14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--hd);border-color:var(--hd);color:#fff}
+:root[data-mode=dark] .chip.on{background:var(--ln);border-color:var(--ln);color:#0E1A1A}
+.chip.soft{background:var(--tint);border-color:transparent;color:var(--ln);font-weight:600}
+.chip.amber{background:var(--warn);border-color:transparent;color:var(--warnt);font-weight:600}
+.card{display:flex;gap:12px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-bottom:8px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.card.col{flex-direction:column;align-items:stretch;gap:5px}
+.code{width:38px;height:38px;flex:none;border-radius:9px;background:var(--tint);color:var(--ln);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.t1{font-weight:600;line-height:1.3}.t2{font-size:12px;color:var(--mut)}
+.kick{font-size:11px;font-weight:700;color:var(--ln);letter-spacing:.03em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;gap:10px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink);text-align:left}
+.list .it{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bd);cursor:pointer;background:transparent;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--ink)}
+.list .it .n{width:44px;flex:none;text-align:right;font-weight:700;color:var(--ln);font-size:14px}
+.grp{padding:14px 16px 6px;font-size:12px;font-weight:700;color:var(--mut);background:var(--bg);text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:12px;color:var(--warnt);background:var(--warn);border-radius:8px;padding:8px 10px;line-height:1.4}
+.body{padding:16px 18px;font-family:var(--ff,"Source Serif 4",serif);font-size:var(--fs);line-height:var(--lh)}
+.body p{margin:0 0 10px;border-radius:6px;padding:2px 4px;margin-left:-4px}
+.body p.l2{padding-left:22px}.body p.l3{padding-left:40px}.body p.l4{padding-left:56px}
+.body p.sub{font-style:normal}
+.body p.hl{background:var(--hl)}
+.body p.speak{background:var(--tint)}
+.body p.target{outline:2px solid var(--ln)}
+.body pre{font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--sf2);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre;margin:0 0 10px}
+.body .tok{font-family:Inter,sans-serif;font-weight:700;color:var(--ln);font-size:.88em}
+.fn{border:0;background:var(--tint);color:var(--ln);font:700 10px Inter,sans-serif;border-radius:4px;padding:1px 4px;vertical-align:super;cursor:pointer;margin:0 1px}
+.def{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:2px dotted var(--ln);cursor:pointer}
+.xr{color:var(--ln);text-decoration:underline;cursor:pointer;border:0;background:none;font:inherit;padding:0}
+mark{background:var(--mk);color:inherit;border-radius:2px;padding:0 1px}
+.rtitle{padding:16px 18px 0}
+.rtitle h2{margin:4px 0 0;font:600 22px/1.25 "Source Serif 4",serif;text-wrap:balance}
+.mynote{font:13px/1.4 Inter,sans-serif;background:var(--warn);color:var(--warnt);border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.bar{position:sticky;bottom:66px;display:flex;gap:10px;padding:10px 14px;background:var(--sf);border-top:1px solid var(--bd)}
+.btn{min-height:46px;border-radius:10px;border:1px solid var(--bd2);background:var(--sf);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;color:var(--ink);text-decoration:none;font-size:14px}
+.btn.pri{background:var(--hd);border-color:var(--hd);color:#fff}
+:root[data-mode=dark] .btn.pri{background:var(--ln);border-color:var(--ln);color:#0E1A1A}
+.btn.red{background:var(--del);border-color:var(--del);color:#fff}
+.f1{flex:1}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:66px;background:var(--sf);border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:center;z-index:20}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);cursor:pointer;min-width:56px;min-height:48px;justify-content:center}
+nav.tabs button.on{color:var(--ln);font-weight:600}
+.sheet-bg{position:fixed;inset:0;background:#16202A66;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--sf);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:10px 18px 22px;max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--bd2);align-self:center}
+.sheet h4{margin:0;font-size:18px}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.sw{flex-wrap:wrap}
+.opt input{width:20px;height:20px;accent-color:var(--ln)}
+.pv{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;max-height:200px;overflow:auto}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-size:14px;max-width:90%}
+.player{position:sticky;bottom:136px;margin:0 12px 8px;background:var(--hd);color:#fff;border-radius:14px;padding:6px 6px 6px 14px;display:flex;align-items:center;gap:6px;z-index:6}
+.player .ib{color:#fff}
+.acc{border-bottom:1px solid var(--bd)}
+.acc>button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;background:none;padding:13px 18px;text-align:left;font-weight:600;cursor:pointer;color:var(--ink);min-height:48px}
+.acc .body{padding-top:0}
+.pages{background:var(--sf2);padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.pages img{width:100%;max-width:440px;background:#fff;box-shadow:0 2px 8px #0003}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sw button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--ink);padding:4px 0}
+.sw span{width:44px;height:44px;border-radius:50%}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.empty{padding:40px 24px;text-align:center;color:var(--mut)}
+.typ{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.T-SOP{background:#F4ECE1;color:#8A5A1A}.T-Guideline{background:#E7ECF5;color:#24508F}.T-Circular{background:#E6F1EF;color:#0F4C4A}.T-Direction{background:#F5E8EA;color:#8A2E40}.T-Order{background:#EEE8F4;color:#5B3D7A}
+:root[data-mode=dark] .typ{filter:brightness(.85)}
+textarea.field{height:96px;padding:10px 14px;resize:vertical}
+.sugg{background:var(--sf);border-radius:12px;overflow:hidden;color:var(--ink)}
+.sugg button{display:flex;width:100%;gap:10px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--bd);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+.lnk{background:none;border:0;padding:0;color:var(--ln);font:inherit;text-decoration:underline;cursor:pointer}
+.csim{background:rgba(46,160,67,.20);color:inherit;border-radius:3px;padding:0 1px}
+.tw{overflow-x:auto;margin:4px 0 14px;-webkit-overflow-scrolling:touch}
+table.st{border-collapse:collapse;font-size:calc(var(--fs) - 2px);line-height:1.45;font-family:var(--sff,Inter,sans-serif);min-width:100%}
+.st td,.st th{border:1px solid var(--bd2);padding:6px 8px;vertical-align:top;text-align:left}
+.st th{background:var(--sf2);font-weight:600}
+.st td:first-child{font-weight:500}
+.body h4.sh{font:600 15px/1.4 Inter,sans-serif;margin:16px 0 8px;color:var(--ink)}
+.sinfo{padding:0 18px 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stools{padding:4px 18px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sacc{border-top:1px solid var(--bd)}
+.sacc>.sbtn{width:100%;display:flex;gap:12px;align-items:flex-start;border:0;background:none;padding:12px 18px;text-align:left;cursor:pointer;color:var(--ink);min-height:52px;font:inherit}
+.sacc>.sbtn:hover{background:var(--sf2)}
+.sacc .sn{min-width:38px;font:700 13px/1.6 Inter,sans-serif;color:var(--ln)}
+.sacc .stt{flex:1;font:600 15px/1.45 Inter,sans-serif}
+.sacc .stt.om{color:var(--mut,#888);font-weight:500;font-style:italic}
+.sacc .sx{font:600 18px/1 Inter,sans-serif;color:var(--ln);padding-top:2px}
+.sacc[data-open="1"]>.sbtn{background:var(--tint)}
+.sacc .body,.sbody{font-family:var(--sff,var(--ff))}
+.sacc .body{padding-top:10px;border-top:1px dashed var(--bd)}
+.sacc .body .chip,.sinfo .chip{font-family:Inter,sans-serif;font-size:14px}
+.sacc mark,.sbtn mark{background:var(--warn);color:inherit}
+</style>
+</head>
+<body>
+<div id="app"><div class="view" id="view"><div class="empty">Loading the Rules…</div></div></div>
+<nav class="tabs" id="tabs"></nav>
+<div id="layer"></div>
+<script src="pdf.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MK=/\u27e6(\d+)\u27e7/g;
+const plain=s=>String(s||'').replace(MK,'');
+const I={
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',browse:'<path d="M4 6h16M4 12h16M4 18h10"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+lib:'<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>',
+hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cmp:'<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>',
+tbl:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M10 9v12"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',bin:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+up:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>',down:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',check:'<path d="M5 12l5 5 9-10"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+guide:'<path d="M4 5h7v14H4zM13 5h7v14h-7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',doc:'<path d="M6 3h9l4 4v14H6z"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'};
+const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const LS={get(k,d){try{const v=localStorage.getItem('epr.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('epr.'+k,JSON.stringify(v));return true}catch(e){toast('Could not save on this device (storage full or blocked).');return false}}};
+let DATA=null,ACTS=[],GUIDES=[],A={};
+const S={view:'home',sec:1,mode:'rule',stack:[]};
+let prefs=LS.get('prefs',{mode:'light',acc:'teal',fs:16,lh:'Normal'});
+let saved=LS.get('saved',[]),recent=LS.get('recent',[]),searches=LS.get('searches',[]),hidden=LS.get('hidden',[]),meta=LS.get('meta',{}),userDocs=LS.get('userdocs',[]);
+const FONTS=[['Source Serif 4','serif'],['Merriweather','serif'],['Lora','serif'],['Noto Serif','serif'],['PT Serif','serif'],['Libre Baskerville','serif'],['Crimson Pro','serif'],['Inter','sans-serif'],['Roboto','sans-serif'],['Open Sans','sans-serif'],['Lato','sans-serif'],['Noto Sans','sans-serif'],['Atkinson Hyperlegible','sans-serif']];
+function loadFont(f){if(!f||f==='Inter'||f==='Source Serif 4')return;const id='gf-'+f.replace(/\W/g,'');if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.appendChild(l)}
+const ffam=f=>{const x=FONTS.find(y=>y[0]===f)||FONTS[0];return `"${x[0]}",${x[1]}`};
+function sepia(v){v=(v??40)/100;const mix=(a,b)=>'#'+a.map((x,i)=>Math.round(x+(b[i]-x)*v).toString(16).padStart(2,'0')).join('');return {bg:mix([0xF8,0xF1,0xE3],[0xD9,0xC6,0x9E]),sf:mix([0xFC,0xF7,0xEC],[0xE6,0xD6,0xB4]),sf2:mix([0xF1,0xE7,0xD3],[0xCF,0xBA,0x8E]),bd:mix([0xE5,0xD8,0xBE],[0xBF,0xA7,0x78])}}
+function applyPrefs(){const r=document.documentElement;r.dataset.mode=prefs.mode;r.dataset.acc=prefs.acc;r.style.setProperty('--fs',prefs.fs+'px');loadFont(prefs.ff);loadFont(prefs.sff);r.style.setProperty('--ff',ffam(prefs.ff));r.style.setProperty('--sff',ffam(prefs.sff||prefs.ff));if(prefs.mode==='reader'){const c=sepia(prefs.sep);r.style.setProperty('--bg',c.bg);r.style.setProperty('--sf',c.sf);r.style.setProperty('--sf2',c.sf2);r.style.setProperty('--bd',c.bd);r.style.setProperty('--bd2',c.bd);r.style.setProperty('--ink','#3B2F20')}else['--bg','--sf','--sf2','--bd','--bd2','--ink'].forEach(k=>r.style.removeProperty(k));r.style.setProperty('--lh',{Compact:'1.4',Normal:'1.6',Relaxed:'1.85'}[prefs.lh]);LS.set('prefs',prefs)}
+applyPrefs();
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+async function copy(txt,btn){try{await navigator.clipboard.writeText(txt);toast('Copied');if(btn){btn.innerHTML=ic('check')+'Copied';btn.classList.add('pri')}}catch(e){openSheet(`<h4>Copy this text</h4><textarea class="field bd" style="height:220px" readonly>${esc(txt)}</textarea><div class="t2">Select all and copy.</div>`)}}
+// ---------- data prep ----------
+const stem=w=>w.length>4?w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,''):w;
+const words=s=>(s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]);
+let VOC=new Map();
+function prep(){
+  ACTS=DATA.acts.concat(userDocs.filter(d=>d.section===1).filter(d=>!hidden.includes(d.id)));
+  GUIDES=DATA.guides.concat(userDocs.filter(d=>d.section===2)).filter(d=>!hidden.includes(d.id)).map(g=>Object.assign({},g,meta[g.id]||{}));
+  A={};ACTS.forEach(d=>{A[d.id]=d;d.units.forEach((u,i)=>{u.i=i;if(u.parts&&!u.paras.length)u.paras=schedParas(u);if(!u._t){u._t=(u.no+' '+u.title+' '+u.paras.map(p=>plain(p.text)).join(' ')).toLowerCase();u._h=(u.title||'').toLowerCase()}})});
+  VOC=new Map();ACTS.forEach(d=>d.units.forEach(u=>{for(const w of words(u._h+' '+u._t.slice(0,4000)))if(w.length>3&&!/^\d/.test(w))VOC.set(w,(VOC.get(w)||0)+1)}));
+}
+const unitLabel=(d,u)=>u.kind==='rule'?`${d.label} ${u.no}`:(u.kind==='preamble'?'Preamble':u.no);
+const guidesFor=(did,no)=>GUIDES.filter(g=>(g.under||[]).some(([a,b])=>a===did&&(no==null||b===no)));
+// ---------- rendering helpers ----------
+function linkRules(h,d,u){
+  const para=d.label==='Para';const lab=para?'para(?:graph)?':d.label.toLowerCase();
+  const has=n=>d.units.some(x=>x.kind==='rule'&&x.no===n)&&!(u&&u.kind==='rule'&&u.no===n);
+  const NUM=para?'(?:[A-E](?![A-Za-z])|\\d{1,3})':'\\d{1,3}(?:-?[A-Z])?';
+  const SUB='(?:\\s?\\([A-Za-z0-9]{1,4}\\))*';
+  const T=NUM+SUB;
+  const re=new RegExp(`\\b(${lab}s?)(\\s+)(${T}(?:\\s*(?:,|and|or|&amp;|to)\\s*(?:${lab}s?\\s+)?${T})*)`,'gi');
+  return h.replace(re,(m,w,sp,list)=>w+sp+list.replace(new RegExp(`(^|[^\\w(])(${NUM})(${SUB})`,'g'),(m2,pre,num,sub)=>{const nn=para?num:num.replace(/^(\d+)-?([A-Z])$/,'$1-$2');return has(nn)?`${pre}<button class="xr" data-go="${d.id}|${nn}">${num}${sub}</button>`:m2}))}
+function renderText(t,d,u,q,defsUsed){
+  let h=esc(t);
+  h=h.replace(/\u27e6(\d+)\u27e7/g,(m,n)=>d.notes&&d.notes[n]?`<button class="fn" data-fn="${n}" aria-label="Amendment note ${n}">${n}</button>`:'');
+  h=h.replace(/^(\[?)\((\d{1,3}[A-Z]?|[a-z]{1,4}|[A-Z]{1,2})\)/,(m,b,t2)=>`${b}<span class="tok">(${t2})</span>`);
+  h=linkRules(h,d,u);
+  h=h.replace(/\b(Schedule|SCHEDULE|Form|FORM)[\s-]+([IVXL]+|\d{1,2}[A-Z]?)\b/g,(m,w,n)=>{const nm=(w[0]+w.slice(1).toLowerCase())+' '+n;return d.units.some(x=>x.no===nm)&&u.no!==nm?`<button class="xr" data-go="${d.id}|${nm}">${m}</button>`:m});
+  if(d.defs&&defsUsed&&!/efinition/.test(u.title)){for(const k in d.defs){if(defsUsed.has(k)||k.length<4)continue;const re=new RegExp(`\\b(${k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})\\b`,'i');if(re.test(h)&&!/<[^>]*$/.test(h.split(re)[0])){h=h.replace(re,`<button class="def" data-def="${esc(k)}">$1</button>`);defsUsed.add(k)}}}
+  if(q){for(const w of q){if(w.length<2)continue;h=h.replace(new RegExp(`(?![^<]*>)(\\b${w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\w*)`,'gi'),'<mark>$1</mark>')}}
+  return h;
+}
+function paraHtml(d,u,q){
+  const used=new Set();const n=saved.filter(s=>s.d===d.id&&s.u===u.no);
+  return u.paras.map((p,pi)=>{
+    if(p.t==='pre')return `<pre>${esc(plain(p.text))}</pre>`;
+    if(p.t==='tbl')return `<div class="tw"><table class="st">${p.rows.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${cellHtml(c,d)}</th>`:`<td>${cellHtml(c,d)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    const hl=n.find(s=>s.p===pi&&s.hl),nt=n.find(s=>s.p===pi&&s.note);
+    const cls=['l'+(p.lvl||0),p.sub?'sub':'',hl?'hl':''].join(' ');
+    return `<p class="${cls}" data-p="${pi}" ${p.path?`data-path="${esc(p.path)}"`:''}>${renderText(p.text,d,u,q,used)}</p>${nt?`<div class="mynote"><b>My note:</b> ${esc(nt.note)}</div>`:''}`}).join('');
+}
+
+// ---------- schedules (index + expandable entries) ----------
+const isPart=p=>/^P(?!\d+$)[A-Z0-9IVX]{1,4}$/.test(p.n||'')||/^P\d$/.test(p.n||'');
+function partLab(p){if(!p.n)return '';return isPart(p)?'Part '+p.n.slice(1):p.n}
+function blkParas(bs,pi){const o=[];for(const b of bs||[]){if(b.t==='tbl'){for(const r of b.rows){const t=r.filter(Boolean).join(' | ');if(t)o.push({t:'p',lvl:0,text:t,pt:pi})}}else o.push({t:'p',lvl:b.t==='h'?0:Math.min(3,b.ind?b.ind+1:0),text:b.text,pt:pi})}return o}
+function schedParas(u){const o=[];u.parts.forEach((p,i)=>{if(u.parts.length>1||p.h)o.push({t:'p',lvl:0,text:(partLab(p)?partLab(p)+(isPart(p)?' – ':'. '):'')+(p.h||''),pt:i,ph:1});o.push(...blkParas(p.b,i))});return o}
+function partText(p){return ((p.n||'')+' '+(p.h||'')+' '+blkParas(p.b).map(x=>plain(x.text)).join(' ')).toLowerCase()}
+function blocksHtml(d,u,bs,q){const used=new Set();return (bs||[]).map(b=>{
+  if(b.t==='h')return `<h4 class="sh">${renderText(b.text,d,u,q,null)}</h4>`;
+  if(b.t==='p')return `<p class="l${b.ind?Math.min(4,b.ind+1):0}">${renderText(b.text,d,u,q,used)}</p>`;
+  const rows=b.rows||[];const head=b.head?rows[0]:null,body=b.head?rows.slice(1):rows;
+  return `<div class="tw"><table class="st">${head?`<thead><tr>${head.map(c=>`<th>${cellHtml(c,d)}</th>`).join('')}</tr></thead>`:''}<tbody>${body.map(r=>`<tr>${r.map(c=>`<td>${q?hiHtml(plain(c),q):cellHtml(c,d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}).join('')}
+function cellHtml(t,d){return linkRules(esc(t),d,null).replace(/\n/g,'<br>').replace(/\u27e6(\d+)\u27e7/g,(m,n)=>d.notes&&d.notes[n]?`<button class="fn" data-fn="${n}" aria-label="Amendment note ${n}">${n}</button>`:'')}
+function origBtn(pg,label){return pg?`<button class="chip" data-act="sorig" data-pg="${pg}">${ic('doc')}${esc(label||('Original page '+pg))}</button>`:''}
+function entryHtml(d,u,i,open,q,fq){const p=u.parts[i];const lab=partLab(p);const om=/^omitted|\(omitted/i.test(p.h||'');
+  const tt=fq?hiHtml(p.h||'',[fq]):esc(p.h||'');
+  return `<button class="sbtn" data-act="sent" data-i="${i}" aria-expanded="${open?'true':'false'}"><span class="sn">${esc(lab)}</span><span class="stt ${om?'om':''}">${tt||'<span class="t2">(untitled)</span>'}</span><span class="t2" style="white-space:nowrap;padding-top:2px">${p.pg?'p.'+p.pg:''}</span><span class="sx">${open?'–':'+'}</span></button>${open?`<div class="body"><div class="chips" style="margin:0 0 10px">${origBtn(p.pg)}${(p.fn||[]).filter(n=>d.notes&&d.notes[n]).map(n=>`<button class="chip soft" data-fn="${n}">Amendment note ${n}</button>`).join('')}</div>${blocksHtml(d,u,p.b,q)}</div>`:''}`}
+function schedHtml(d,u,a,q){
+  const parts=u.parts||[];const multi=parts.length>1;const open=new Set(a.open||[]);
+  const info=`<div class="sinfo">${u.see?`<span class="t2">${linkRules(esc(u.see),d,u)}</span><span class="t2">·</span>`:''}<span class="t2">PDF pages ${u.pg?u.pg[0]+'–'+u.pg[1]:''}</span>${origBtn(u.pg&&u.pg[0],'Open original pages')}</div>${u.lowq?`<div class="sec"><div class="note">This schedule is a large multi-column table that does not convert cleanly to text. Use the original pages as the reliable copy; the text below is for search only.</div></div>`:''}`;
+  if(!multi)return info+`<div class="body sbody" id="rbody">${blocksHtml(d,u,parts[0]?parts[0].b:[],q)}</div>`;
+  return info+`<div class="stools"><input class="field bd f1" id="sf" placeholder="Filter ${parts.length} entries – title or text" aria-label="Filter entries" value="${esc(a.f||'')}" style="min-width:180px"><button class="btn" data-act="sall" data-v="1">Expand all</button><button class="btn" data-act="sall" data-v="0">Collapse all</button></div><div class="t2" id="scount" style="padding:0 18px 6px"></div>
+  <div id="rbody" class="slist">${parts.map((p,i)=>`<div class="sacc" data-i="${i}" data-open="${open.has(i)?1:0}">${entryHtml(d,u,i,open.has(i),q,a.f)}</div>`).join('')}</div>`}
+function schedFilter(u,f){const q=(f||'').toLowerCase().trim();if(!u._pt)u._pt=u.parts.map(partText);let n=0;
+  document.querySelectorAll('#rbody .sacc').forEach(el=>{const i=+el.dataset.i;const ok=!q||q.split(/\s+/).every(w=>u._pt[i].includes(w));el.style.display=ok?'':'none';if(ok)n++});
+  const c=$('#scount');if(c)c.textContent=q?`${n} of ${u.parts.length} entries match “${f}”`:`${u.parts.length} entries – tap one to open`}
+function schedOrig(d,u,pg){let dd=d,pi=d.pdfs?d.pdfs.findIndex(f=>f.f===u.src):-1;if(pi<0&&d.parent&&A[d.parent]){dd=A[d.parent];pi=dd.pdfs.findIndex(f=>f.f===u.src)}if(pi<0){toast('Original PDF not found');return}go('browse',{d:dd.id,tab:'pdf',pi,page:+pg})}
+// ---------- navigation ----------
+function go(view,args={},push=true){if(push)S.stack.push({view:S.view,args:S.args,y:scrollY});S.view=view;S.args=args;stopSpeak();render();window.scrollTo(0,args.y||0)}
+function back(){const p=S.stack.pop();if(!p){go('home',{},false);return}S.view=p.view;S.args=p.args;stopSpeak();render();window.scrollTo(0,p.y||0)}
+function tabs(){const t=[['home','Search','search'],['browse','Browse','browse'],['saved','Saved','save'],['library','Library','lib'],['settings','Settings','set']];
+  const cur={home:'home',results:'home',suggest:'home',browse:'browse',bhome:'browse',reader:'browse',history:'browse',compare:'home',forms:'home',saved:'saved',library:'library',adddoc:'library',settings:'settings',ghome:'home',glist:'browse',greader:'browse'}[S.view]||'home';
+  $('#tabs').innerHTML=t.map(([v,l,i])=>`<button data-tab="${v}" class="${cur===v?'on':''}">${ic(i)}${l}</button>`).join('')}
+function crumbHtml(c){if(!Array.isArray(c))return `<span class="crumb">${esc(c)}</span>`;return `<nav class="crumb" aria-label="Location">${c.map(([l,at],i)=>(i?'<span class="sep">›</span>':'')+(at?`<button class="cr" ${at}>${esc(l)}</button>`:`<span class="cur">${esc(l)}</span>`)).join('')}</nav>`}
+function topbar(title,{crumb,actions=''}={}){return `<div class="top"><button class="ib" data-act="back" aria-label="Back">${ic('back')}</button>${crumb?crumbHtml(crumb):`<h1>${esc(title)}</h1>`}${actions}</div>`}
+function render(){tabs();const v=VIEWS[S.view]||VIEWS.home;$('#view').innerHTML=v(S.args||{});after[S.view]&&after[S.view](S.args||{})}
+const after={};
+// ---------- views ----------
+const VIEWS={};
+VIEWS.home=()=>S.sec===2?VIEWS.ghome():`
+<div class="hero">
+ <div class="seg"><button class="on">Acts &amp; Rules</button><button data-act="sec2">Guidelines &amp; Circulars</button></div>
+ <div class="brand"><div><small>Acts, Rules &amp; notifications</small><b>EPR Rules Search</b></div><span class="badge">Offline</span></div>
+ <div class="seg"><button class="${S.mode==='rule'?'on':''}" data-act="mode" data-m="rule">Rule / Section no.</button><button class="${S.mode==='kw'?'on':''}" data-act="mode" data-m="kw">Keyword</button></div>
+ ${S.mode==='rule'?`
+ <label class="lbl" for="actSel">1 · Choose the Act or Rules</label>
+ <select id="actSel" class="field"><option value="">All Acts &amp; Rules</option>${ACTS.map(d=>`<option value="${d.id}" ${d.id===S.ruleAct?'selected':''}>${esc(d.title)}</option>`).join('')}</select>
+ <label class="lbl" for="secNo">2 · Type the number</label>
+ <form class="row" id="ruleForm"><input id="secNo" class="field" placeholder="e.g. 9  or  5(2)(a)  or  Schedule II" autocomplete="off"><button class="go">Go</button></form>`:`
+ <label class="lbl" for="kwAct">1 · Choose the Act or Rules</label>
+ <select id="kwAct" class="field"><option value="">All Acts &amp; Rules</option>${ACTS.map(d=>`<option value="${d.id}" ${d.id===S.kwAct?'selected':''}>${esc(d.title)}</option>`).join('')}</select>
+ <label class="lbl" for="kw">2 · Type a word or phrase</label>
+ <form class="row" id="kwForm"><input id="kw" class="field" placeholder="e.g. recycler, EPR certificate" autocomplete="off"><button class="go" aria-label="Search">${ic('search')}</button></form>
+ <div id="sugg"></div>`}
+</div>
+${recent.length?`<div class="sec"><div class="h3">Recently opened</div><div class="chips">${recent.slice(0,6).map(r=>A[r.d]?`<button class="chip" data-go="${r.d}|${esc(r.u)}">${esc(A[r.d].short)} · ${esc(r.l)}</button>`:'').join('')}</div></div>`:''}
+<div class="sec"><div class="t2" style="text-align:center">${ACTS.length} Acts &amp; Rules in the app · open any of them from <button class="lnk" data-tab="browse">Browse</button></div></div>`;
+after.home=()=>{if(S.sec===2){after.ghome();return}
+  const f=$('#ruleForm');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#actSel').value;if(v)S.lastAct=v;S.ruleAct=v;lookup(v,$('#secNo').value)};}
+  const k=$('#kwForm');if(k){const inp=$('#kw');$('#kwAct').onchange=e=>{S.kwAct=e.target.value;suggest(inp.value)};k.onsubmit=e=>{e.preventDefault();S.kwAct=$('#kwAct').value;doSearch(inp.value,{docs:S.kwAct?[S.kwAct]:[]})};inp.oninput=()=>suggest(inp.value);suggest('')}
+};
+function parseNo(raw){const s=(raw||'').trim();let m=s.match(/^(schedule|sch\.?|form|annexure)\s*[-\s]*([ivxl\d]+[a-z]?(?:\([a-z]\))?)/i);
+  if(m){const kind=m[1].toLowerCase().startsWith('f')?'Form':m[1].toLowerCase().startsWith('a')?'Annexure':'Schedule';return {kind,n:m[2].toUpperCase()}}
+  m=s.match(/^(?:rule|section|sec\.?|article|art\.?|r\.)?\s*(\d{1,3})\s*-?\s*([A-Z])?\s*((?:\(\s*[0-9a-zA-Z]{1,4}\s*\))*)/i);
+  return m?{no:m[1]+(m[2]?'-'+m[2].toUpperCase():''),path:(m[3]||'').replace(/\s/g,'')}:null}
+function findNo(d,p){if(p.kind){const key=(p.kind+' '+p.n).toUpperCase();return d.units.find(x=>x.no.toUpperCase()===key)||d.units.find(x=>x.no.toUpperCase().startsWith(key))}return d.units.find(x=>x.kind==='rule'&&x.no===p.no)}
+function lookup(did,raw){
+  if(!did){const p=parseNo(raw);if(!(raw||'').trim()){toast('Type a number, e.g. 9 or 5(2)(a)');return}if(!p){toast('Could not read that number');return}
+    const hits=ACTS.map(d=>[d,findNo(d,p)]).filter(x=>x[1]);if(!hits.length){toast('Not found in any Act or Rules');return}
+    if(hits.length===1)return openUnit(hits[0][0].id,hits[0][1].no,p.path);go('numres',{raw,p});return}
+  const d=A[did];let s=(raw||'').trim();if(!s){toast('Type a number, e.g. 9 or 5(2)(a)');return}
+  let m=s.match(/^(schedule|sch\.?|form|annexure)\s*[-\s]*([ivxl\d]+[a-z]?(?:\([a-z]\))?)/i);
+  if(m){const kind=m[1].toLowerCase().startsWith('f')?'Form':m[1].toLowerCase().startsWith('a')?'Annexure':'Schedule';let n=m[2];if(/^[ivxl]+$/i.test(n))n=n.toUpperCase();else n=n.toUpperCase();
+    const u=d.units.find(x=>x.no.toUpperCase()===(kind+' '+n).toUpperCase())||d.units.find(x=>x.no.toUpperCase().startsWith(kind.toUpperCase()+' '+n));
+    if(u)return openUnit(did,u.no);toast(`${kind} ${n} not found in ${d.short}`);return}
+  m=s.match(/^(?:rule|section|sec\.?|article|art\.?|r\.)?\s*(\d{1,3})\s*-?\s*([A-Z])?\s*((?:\(\s*[0-9a-zA-Z]{1,4}\s*\))*)/i);
+  if(!m){toast('Could not read that number');return}
+  const no=m[1]+(m[2]?'-'+m[2].toUpperCase():'');const path=(m[3]||'').replace(/\s/g,'');
+  const u=d.units.find(x=>x.kind==='rule'&&x.no===no);
+  if(!u){toast(`${d.label} ${no} is not in ${d.short}`);return}
+  openUnit(did,no,path);
+}
+function suggest(q){
+  const box=$('#sugg');if(!box)return;q=q.trim().toLowerCase();
+  if(!q){box.innerHTML=searches.length?`<div class="sugg">${searches.slice(0,5).map(s=>`<button data-q="${esc(s)}">${ic('hist')}<span>${esc(s)}</span></button>`).join('')}</div>`:'';return}
+  const heads=[];for(const d of ACTS.filter(x=>!S.kwAct||x.id===S.kwAct))for(const u of d.units)if(u._h.includes(q)&&heads.length<6)heads.push([d,u]);
+  const dym=didYouMean(q);
+  box.innerHTML=`<div class="sugg">${dym?`<button data-q="${esc(dym)}">${ic('edit')}<span>Did you mean <b>${esc(dym)}</b>?</span></button>`:''}${heads.map(([d,u])=>`<button data-go="${d.id}|${esc(u.no)}">${ic('doc')}<span><span class="t1">${esc(u.title||u.no)}</span><br><span class="t2">${esc(d.short)} · ${esc(unitLabel(d,u))}</span></span></button>`).join('')}</div>`;
+}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return m[a.length][b.length]}
+function didYouMean(q){const ws=words(q);let changed=false;const out=ws.map(w=>{if(w.length<4||VOC.has(w)||[...VOC.keys()].some(k=>k.startsWith(w)))return w;let best=null,bs=9,bf=0;for(const [k,f] of VOC){if(Math.abs(k.length-w.length)>2)continue;const s=lev(w,k);if(s<bs||(s===bs&&f>bf)){bs=s;best=k;bf=f}}if(best&&bs<=2){changed=true;return best}return w});return changed?out.join(' '):null}
+function doSearch(q,opts={}){q=(q||'').trim();if(!q)return;searches=[q,...searches.filter(s=>s!==q)].slice(0,10);LS.set('searches',searches);go('results',Object.assign({q},opts))}
+const SYN={epr:'extended producer responsibility',ec:'environmental compensation',cpcb:'central pollution control board',spcb:'state pollution control board',pcc:'pollution control committee',pibo:'producers, importers and brand owners',elv:'end-of-life vehicle',rvsf:'registered vehicle scrapping facility',bwm:'battery waste',moefcc:'ministry of environment',hw:'hazardous waste'};
+function altRe(w){const a=[w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')];if(SYN[w])a.push(SYN[w].split(/[ ,]+/).map(x=>stem(x).slice(0,10)).join('\\w*[ ,-]+'));return new RegExp('\\b(?:'+a.join('|')+')')}
+function searchActs(q,exact,docs){
+  const ql=q.toLowerCase();const ws=words(ql).map(stem).filter(w=>w.length>1);const res=[];
+  for(const d of ACTS){if(docs&&docs.length&&!docs.includes(d.id))continue;for(const u of d.units){let ok,score=0;
+    if(exact){ok=u._t.includes(ql);score=ok?(u._h.includes(ql)?50:0)+u._t.split(ql).length:0}
+    else{const rs=ws.map(altRe);ok=ws.length&&rs.every(r=>r.test(u._t));if(ok)score=rs.reduce((a,r)=>a+(r.test(u._h)?30:0)+Math.min(20,(u._t.match(new RegExp(r.source,'g'))||[]).length),0)}
+    if(ok)res.push({d,u,score})}}
+  return res.sort((a,b)=>b.score-a.score);
+}
+function snippet(u,ws){const t=u.paras.map(p=>plain(p.text)).join(' ').replace(/\s+/g,' ');const lw=t.toLowerCase();let i=-1;for(const w of ws){i=lw.search(new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));if(i>=0)break}i=Math.max(0,i-70);return (i?'… ':'')+t.slice(i,i+220)+'…'}
+function hiHtml(s,ws){let h=esc(s);for(const w of ws)if(w.length>1)h=h.replace(new RegExp(`(\\b${w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\w*)`,'gi'),'<mark>$1</mark>');return h}
+VIEWS.results=a=>{
+  const ex=!!a.exact,docs=a.docs||[];const r=searchActs(a.q,ex,docs);const ws=ex?[a.q.toLowerCase()]:words(a.q).map(stem);
+  const dym=r.length<3?didYouMean(a.q):null;const gr=a.withG?searchGuides(a.q):[];
+  return `${topbar('',{crumb:[['Acts & Rules','data-act="crhome" data-s="1"'],['Search results']]})}<div class="sec"><form id="rf" class="row"><input id="rq" class="field bd" value="${esc(a.q)}" aria-label="Keyword"><button class="btn pri" aria-label="Search">${ic('search')}</button></form>
+  <div class="chips" style="margin-top:10px"><button class="chip ${docs.length?'':'on'}" data-act="rdoc" data-d="">All</button>${ACTS.map(d=>`<button class="chip ${docs.includes(d.id)?'on':''}" data-act="rdoc" data-d="${d.id}">${esc(d.short)}</button>`).join('')}</div>
+  <div class="row" style="justify-content:space-between;margin:10px 0;font-size:13px;color:var(--mut)"><span>${r.length} matching ${r.length===1?'provision':'provisions'}</span><label class="opt" style="min-height:0;font-size:13px"><input type="checkbox" id="exact" ${ex?'checked':''}>Exact phrase</label></div>
+  ${dym?`<button class="card" data-q="${esc(dym)}">${ic('edit')}<span>Did you mean <b>${esc(dym)}</b>?</span></button>`:''}
+  ${r.slice(0,a.more?400:60).map(({d,u})=>`<button class="card col" data-go="${d.id}|${esc(u.no)}" data-hq="1"><span class="kick">${esc(d.short)} · ${esc(unitLabel(d,u))}</span><span class="t1">${hiHtml(u.title||u.no,ws)}</span><span style="font:14px/1.5 'Source Serif 4',serif;color:var(--mut)">${hiHtml(snippet(u,ws),ws)}</span></button>`).join('')||'<div class="empty">No provisions match. Try fewer words or switch off “Exact phrase”.</div>'}
+  ${r.length>60&&!a.more?`<button class="btn f1" style="width:100%" data-act="more">Show all ${r.length}</button>`:''}
+  ${gr.length?`<div class="h3" style="margin-top:16px">In Guidelines &amp; Circulars (${gr.length})</div>${gr.map(g=>gcard(g)).join('')}`:''}</div>`};
+after.results=a=>{$('#rf').onsubmit=e=>{e.preventDefault();S.args=Object.assign({},a,{q:$('#rq').value});render()};$('#exact').onchange=e=>{S.args=Object.assign({},a,{exact:e.target.checked});render()}};
+function openUnit(did,no,path,hq){const d=A[did];const u=d&&d.units.find(x=>x.no===no);if(!u)return toast('Not found');let extra={};if(u.parts&&u.parts.length>1&&hq&&S.lastQ){if(!u._pt)u._pt=u.parts.map(partText);const ws=S.lastQ.exact?[S.lastQ.q.toLowerCase()]:words(S.lastQ.q).map(stem);const hits=u.parts.map((p,i)=>i).filter(i=>ws.every(w=>u._pt[i].includes(w)));if(hits.length){extra={open:hits.slice(0,3),scrollTo:hits[0]}}}recent=[{d:did,u:no,l:unitLabel(d,u)},...recent.filter(r=>!(r.d===did&&r.u===no))].slice(0,12);LS.set('recent',recent);go('reader',Object.assign({d:did,no,path,hq},extra))}
+VIEWS.browse=a=>{
+  const did=a.d||S.lastAct||ACTS[0].id;const d=A[did];S.lastAct=did;const tab=a.tab||'rule';
+  if(tab==='pdf')return browsePdf(d,a);const units=d.units.filter(u=>tab==='rule'?u.kind==='rule'||u.kind==='preamble':u.kind==='schedule'||u.kind==='form');
+  let last=null;
+  return `${topbar('',{crumb:[['Browse','data-act="crhome" data-s="1"'],[d.short]]})}<div class="sec" style="padding-top:12px"><select class="field bd" id="bsel" aria-label="Choose Act or Rules">${ACTS.map(x=>`<option value="${x.id}" ${x.id===did?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
+  <div class="t2" style="margin:8px 2px">${d.parent?`Taken from the ${esc(d.parentTitle)}; the full Rules stay available as ${esc(A[d.parent]?A[d.parent].short:'')}. `:''}${esc(d.upto||'')}${d.scope?' · '+esc(d.scope):''}</div>
+  <div class="row" style="margin:6px 0 6px"><div class="seg light f1"><button class="${tab==='rule'?'on':''}" data-act="btab" data-t="rule">${esc(d.label)}s</button><button class="${tab==='sch'?'on':''}" data-act="btab" data-t="sch">Schedules &amp; Forms</button>${d.pdfs?`<button class="${tab==='pdf'?'on':''}" data-act="btab" data-t="pdf">Original PDF</button>`:''}</div></div>
+  <input class="field bd" id="bf" placeholder="Filter by heading" aria-label="Filter by heading"></div>
+  <div class="list" id="blist">${units.map(u=>{let g='';if(u.chapter&&u.chapter!==last){last=u.chapter;g=`<div class="grp">${esc(u.chapter)}</div>`}if(u.kind==='form')return g+formItem(d,u);
+  return g+`<button class="it" data-go="${d.id}|${esc(u.no)}" data-h="${esc((u.no+' '+u.title).toLowerCase())}">${u.kind==='schedule'?dcode(d):`<span class="n">${esc(u.kind==='rule'?u.no:'')}</span>`}<span class="f1"><span class="t1" style="font-weight:500">${esc(u.kind==='rule'?u.title:(u.kind==='preamble'?u.title:u.no))}</span>${u.kind!=='rule'&&u.kind!=='preamble'&&u.title?`<br><span class="t2">${esc(u.title.slice(0,90))}</span>`:''}${u.parts&&u.parts.length>1?`<br><span class="t2" style="color:var(--ln);font-weight:600">${u.parts.length} entries · index</span>`:''}</span></button>`}).join('')||'<div class="empty">None in this document.</div>'}</div>`};
+after.browse=a=>{$('#bsel').onchange=e=>{S.args={d:e.target.value,tab:a.tab==='pdf'?'pdf':undefined};render()};if(a.tab==='pdf'){const ps=$('#psel');if(ps)ps.onchange=e=>{S.args=Object.assign({},a,{pi:+e.target.value,page:undefined});render()};pdfView(a);return}$('#bf').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#blist .it').forEach(x=>x.style.display=x.dataset.h.includes(q)?'':'none')}};
+VIEWS.reader=a=>{
+  const d=A[a.d];const u=d.units.find(x=>x.no===a.no);const i=u.i;const prev=d.units[i-1],next=d.units[i+1];
+  const isSaved=saved.some(s=>s.d===d.id&&s.u===u.no&&s.p==null);const gl=u.kind==='rule'||u.kind==='schedule'?guidesFor(d.id,u.no):[];
+  const q=a.hq&&S.lastQ?(S.lastQ.exact?[S.lastQ.q]:words(S.lastQ.q).map(stem)):null;
+  return `${topbar('',{crumb:[['Acts & Rules','data-act="crhome" data-s="1"'],[d.short,`data-act="browse" data-d="${d.id}" data-t="${u.kind==='rule'||u.kind==='preamble'?'rule':'sch'}"`],[unitLabel(d,u)]],actions:`<button class="ib" data-act="aa" aria-label="Text size" style="font-weight:600">Aa</button><button class="ib" data-act="bm" aria-label="${isSaved?'Remove from Saved':'Save'}" style="color:${isSaved?'var(--ln)':'inherit'}"><svg class="ic" viewBox="0 0 24 24" style="fill:${isSaved?'currentColor':'none'}">${I.save}</svg></button>`})}
+  <div class="rtitle"><div class="kick">${esc(unitLabel(d,u))}${u.chapter?' · '+esc(u.chapter):''}</div><h2>${esc(u.kind==='rule'?u.title:(u.title||u.no))}</h2>
+  <div class="chips" style="margin-top:10px">${d.parent&&A[d.parent]&&u.parentNo?`<button class="chip soft" data-go="${d.parent}|${esc(u.parentNo)}">${ic('doc')}In ${esc(A[d.parent].short)} as ${esc(/^\d/.test(u.parentNo)?A[d.parent].label+' '+u.parentNo:u.parentNo)} ›</button>`:''}${gl.length?`<button class="chip amber" data-act="glinked">${ic('guide')}Guidelines &amp; Circulars (${gl.length})</button>`:''}${u.fns&&u.fns.length||d.notifs&&d.notifs.length?`<button class="chip" data-act="history">${ic('hist')}Amendment history${u.fns&&u.fns.length?' ('+u.fns.length+')':''}</button>`:''}${u.kind==='rule'?`<button class="chip" data-act="cmpthis">${ic('cmp')}Compare</button>`:''}</div></div>
+  ${u.parts?schedHtml(d,u,a,q):`<div class="body" id="rbody">${paraHtml(d,u,q)}</div>`}
+  <div class="t2" style="padding:0 18px 14px">${u.parts?(u.parts.length>1?'Tap an entry to open it. ':'')+'Tables may need sideways scrolling. A small number opens its amendment note; “Original page” shows the PDF page.':'Tap a paragraph to highlight, add a note or share it. Tap a dotted word for its definition, a small number for its amendment note.'}</div>
+  <div id="player"></div>
+  <div class="bar">${prev?`<button class="btn f1" data-go="${d.id}|${esc(prev.no)}">‹ ${esc(unitLabel(d,prev))}</button>`:'<span class="f1"></span>'}<button class="btn" data-act="share" aria-label="Share">${ic('share')}</button>${next?`<button class="btn pri f1" data-go="${d.id}|${esc(next.no)}">${esc(unitLabel(d,next))} ›</button>`:'<span class="f1"></span>'}</div>`};
+after.reader=a=>{const u0=A[a.d]&&A[a.d].units.find(x=>x.no===a.no);if(u0&&u0.parts&&u0.parts.length>1){const f=$('#sf');if(f){f.oninput=e=>{a.f=e.target.value;schedFilter(u0,a.f)};schedFilter(u0,a.f)}if(a.scrollTo!=null){const el=document.querySelector(`#rbody .sacc[data-i="${a.scrollTo}"]`);if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60);a.scrollTo=null}}if(a.path){const el=[...document.querySelectorAll('#rbody p[data-path]')].find(p=>p.dataset.path===a.path)||[...document.querySelectorAll('#rbody p[data-path]')].find(p=>p.dataset.path.startsWith(a.path));if(el){el.classList.add('target');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}else toast(`Sub-provision ${a.path} not found – showing the whole ${A[a.d].label.toLowerCase()}`)}};
+function unitText(d,u,pi){const head=`${d.title} – ${unitLabel(d,u)}${u.kind==='rule'?' – '+u.title:''}`;const ps=pi==null?u.paras:[u.paras[pi]];return head+'\n'+ps.map(p=>plain(p.text)).join('\n')}
+function shareSheet(d,u,pi){
+  const opts=u.paras.map((p,i)=>p.path&&p.lvl===1?`<option value="${i}" ${i===pi?'selected':''}>${esc(p.path)}</option>`:'').join('');
+  openSheet(`<h4>Share</h4><label class="opt"><input type="radio" name="w" value="all" ${pi==null?'checked':''}>Whole ${esc(unitLabel(d,u))}</label>
+  ${opts||pi!=null?`<label class="opt"><input type="radio" name="w" value="one" ${pi!=null?'checked':''}>Only ${pi!=null&&!u.paras[pi].path?'this paragraph':'sub-rule'} ${opts&&(pi==null||u.paras[pi].path)?`<select id="shp" class="field bd" style="width:auto;height:38px">${opts}</select>`:''}</label>`:''}
+  <div class="pv" id="shpv"></div><div class="row"><button class="btn f1" data-act="shcopy">${ic('copy')}Copy text</button><a class="btn pri f1" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="row"><a class="btn f1" id="ml">Email</a></div><div class="t2">In the Android app, "Share" will open your phone's normal share menu.</div>`);
+  const upd=()=>{const one=document.querySelector('input[name=w][value=one]')?.checked;let idx=pi;const s=$('#shp');if(one&&s)idx=+s.value;const t=unitText(d,u,one?idx:null);$('#shpv').textContent=t;$('#wa').href='https://wa.me/?text='+encodeURIComponent(t.slice(0,3500));$('#ml').href='mailto:?subject='+encodeURIComponent(d.short+' '+unitLabel(d,u))+'&body='+encodeURIComponent(t.slice(0,1800));S.shareText=t};
+  document.querySelectorAll('input[name=w]').forEach(x=>x.onchange=upd);$('#shp')&&($('#shp').onchange=upd);upd();
+}
+function paraSheet(d,u,pi){const p=u.paras[pi];const ex=saved.find(s=>s.d===d.id&&s.u===u.no&&s.p===pi)||{};
+  openSheet(`<h4>${esc(unitLabel(d,u))}${p.path?' '+esc(p.path):''}</h4><div class="pv">${esc(plain(p.text).slice(0,400))}</div>
+  <label class="opt"><input type="checkbox" id="phl" ${ex.hl?'checked':''}>Highlight</label><label for="pnote" class="t2">My note</label><textarea id="pnote" class="field bd" placeholder="Add a note to this paragraph">${esc(ex.note||'')}</textarea>
+  <div class="row"><button class="btn f1" data-act="pshare">${ic('share')}Share</button><button class="btn pri f1" data-act="psave">Save</button></div>`);
+  S.para={d:d.id,u:u.no,p:pi};
+}
+VIEWS.history=a=>{const d=A[a.d];const u=d.units.find(x=>x.no===a.no);
+  return `${topbar('',{crumb:[[d.short,`data-act="browse" data-d="${d.id}"`],[unitLabel(d,u),`data-go="${d.id}|${esc(u.no)}"`],['Amendment history']]})}<div class="sec">
+  ${u.fns&&u.fns.length?`<div class="h3">Changes in this ${esc(u.kind==='rule'?d.label.toLowerCase():'part')} (${u.fns.length})</div>${u.fns.map(n=>{const t=d.notes[n]||'';const pr=t.split(/Prior to (?:substitution|omission|its omission)[^:]*:|\s*Earlier text:\s*/i);return `<div class="panel"><span class="kick">Note ${n}</span><span style="font-size:14px">${esc(pr[0])}</span>${gzLinks(d,n)}${pr[1]?`<div class="t2">Earlier wording:</div><div style="font:14px/1.5 'Source Serif 4',serif;background:var(--sf2);border-radius:8px;padding:8px 10px;color:var(--del)"><s>${esc(pr[1].trim())}</s></div>`:''}</div>`}).join('')}`:'<div class="note">No amendment notes are attached to this provision.</div>'}
+  ${d.gazette&&d.gazette.length?`<div class="h3" style="margin-top:16px">Gazette notifications in the library (${d.gazette.length})</div>${d.gazette.map(g=>`<button class="card" style="width:100%;text-align:left" data-act="opengz" data-i="${g.pi}">${ic('doc')}<span class="f1">${esc(g.t)}</span></button>`).join('')}`:''}
+  <div class="t2" style="margin:12px 2px">Current text: ${esc(d.upto||'')}.${d.pdfs&&d.pdfs.length?` <a href="#" data-act="opengz" data-i="0">Open original PDF</a>`:''}</div></div>`};
+VIEWS.numres=a=>{const p=a.p;const hits=ACTS.map(d=>[d,findNo(d,p)]).filter(x=>x[1]);
+  return `${topbar('',{crumb:[['Acts & Rules','data-act="crhome" data-s="1"'],[`“${a.raw}” in all Acts & Rules`]]})}<div class="sec"><div class="t2" style="margin-bottom:10px">Found in ${hits.length} Acts and Rules. Choose one.</div>${hits.map(([d,u])=>`<button class="card col" data-go="${d.id}|${esc(u.no)}" data-path="${esc(p.path||'')}"><span class="kick">${esc(d.short)} · ${esc(unitLabel(d,u))}${p.path?' '+esc(p.path):''}</span><span class="t1">${esc(u.title||u.no)}</span><span class="t2">${esc(d.title)}</span></button>`).join('')}</div>`};
+function pdfName(d,f){return `${d.short} – ${f.t}`.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120)+'.pdf'}
+function pdfTools(path,name){return `<div class="row" style="margin:8px 0 0;gap:8px"><button class="btn pri" data-act="pshare" data-f="${esc(path)}" data-n="${esc(name)}">${ic('share')}Share PDF</button><button class="btn" data-act="pdl" data-f="${esc(path)}" data-n="${esc(name)}">${ic('down')}Download</button></div>`}
+let DLNS;const dlns=()=>DLNS!==undefined?Promise.resolve(DLNS):(window.claude&&claude.use?claude.use('downloads').catch(()=>null):Promise.resolve(null)).then(x=>DLNS=x);
+async function savePdf(blob,name){const ns=await dlns();
+  if(ns){try{await ns.save({filename:name,data:blob});toast('PDF saved');}catch(e){const c=e&&e.code;
+    if(c==='declined')return;if(c==='host_unavailable')toast('This app view cannot save files – open the app in a browser to download');else toast('Could not save the PDF ('+(c||e.message||e)+')')}return}
+  const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download=name;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('PDF downloaded')}
+async function sharePdf(path,name,dl){try{const b=await (await fetch(path)).blob();const blob=new Blob([b],{type:'application/pdf'});
+  if(!dl){const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name.replace(/\.pdf$/,'')});return}catch(e){if(e&&e.name==='AbortError')return}}}
+  await savePdf(blob,name)}catch(e){toast('Could not open the PDF: '+(e.message||e))}}
+const CODES={flyash:'Ash',ewaste:'EW',cnd:'CD',nfm:'NFM',usedoil:'Oil',battery:'BWM',pwmepr:'PlastR',envaudit:'EA',epact:'EPA',eprules:'EPRu'};function codeOf(d){return CODES[d.id]||d.code||d.short.replace(/\W.*$/,'').slice(0,6)}
+const dcode=d=>`<span class="code">${esc(codeOf(d))}</span>`;
+function ruleChips(d,refs){return (refs||[]).map(r=>{const m=r.match(/^(\d+[A-Z]?)(.*)$/);if(!m)return '';const ok=d.units.some(x=>x.kind==='rule'&&x.no===m[1]);
+  return ok?`<button class="chip soft" data-go="${d.id}|${esc(m[1])}"${m[2]?` data-path="${esc(m[2].match(/^\(\w+\)/)?m[2].match(/^\(\w+\)/)[0]:'')}"`:''}>${esc(d.label)} ${esc(r)} ›</button>`:`<span class="chip">${esc(d.label)} ${esc(r)}</span>`}).join('')}
+function formItem(d,u,showDoc){return `<div class="${showDoc?'card col':'it'}" style="display:block;cursor:default;align-items:stretch" data-h="${esc((u.no+' '+u.title+' '+(u.desc||'')+' '+(showDoc?d.short:'')).toLowerCase())}"><button class="f1" data-act="openform" data-d="${d.id}" data-no="${esc(u.no)}" style="all:unset;display:flex;gap:10px;cursor:pointer;width:100%;align-items:flex-start">${dcode(d)}<span class="f1"><span class="t1" style="font-weight:600">${esc(u.no)} – ${esc(u.title)}</span>${showDoc?`<br><span class="t2">${esc(d.short)}</span>`:''}${u.desc?`<br><span class="t2" style="font-size:14px;line-height:1.45">${esc(u.desc)}</span>`:''}<br><span class="t2" style="color:var(--ln)">Open form in the original PDF${u.pdf?' · page '+u.pdf.page:''} ›</span></span></button>${u.refs&&u.refs.length?`<div class="chips" style="margin:6px 0 2px 58px"><span class="t2" style="align-self:center">Prescribed under</span>${ruleChips(d,u.refs)}</div>`:''}</div>`}
+function openForm(did,no){const d=A[did];const u=d&&d.units.find(x=>x.no===no);if(!u||!u.pdf){toast('Page for this form not found – opening the PDF');go('browse',{d:did,tab:'pdf'});return}go('browse',{d:did,tab:'pdf',pi:u.pdf.pi,page:u.pdf.page})}
+function gzLinks(d,n){const v=d.nsrc&&d.nsrc[n];if(v&&v.length)return `<div class="chips" style="margin:8px 0">${v.map(k=>`<button class="chip soft" data-act="opengz" data-i="${k}">${ic('doc')}Gazette: ${esc(d.pdfs[k].t.replace(/^(Amendment|Principal Rules) – /,''))}</button>`).join('')}</div>`;
+  return /\b(G\.S\.R\.|S\.O\.|Act \d)/.test(d.notes[n]||'')?'<div class="t2" style="margin:6px 0">Gazette copy of this notification is not in the library yet; reference as given in the consolidated text.</div>':''}
+function browsePdf(d,a){const i=a.pi||0;const f=d.pdfs[i];
+  return `${topbar('',{crumb:[['Browse','data-act="crhome" data-s="1"'],[d.short]]})}<div class="sec" style="padding-top:12px"><select class="field bd" id="bsel" aria-label="Choose Act or Rules">${ACTS.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select>
+  <div class="row" style="margin:10px 0 6px"><div class="seg light f1"><button data-act="btab" data-t="rule">${esc(d.label)}s</button><button data-act="btab" data-t="sch">Schedules &amp; Forms</button><button class="on">Original PDF</button></div></div>
+  ${d.pdfs.length>4?`<select class="field bd" id="psel" aria-label="Choose PDF" style="margin:6px 0">${d.pdfs.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${x.gz?'':'⧉ '}${esc(x.t)}</option>`).join('')}</select>`:d.pdfs.length>1?`<div class="chips" style="margin:6px 0">${d.pdfs.map((x,k)=>`<button class="chip ${k===i?'on':''}" data-act="pdfpick" data-i="${k}">${esc(x.t)}</button>`).join('')}</div>`:`<div class="t2" style="margin:4px 2px">${esc(f.t)}${d.parent?` – the full ${esc(A[d.parent]?A[d.parent].short:'')} PDF, opened where this part starts`:''}</div>`}
+  <div class="t2" style="margin:2px 2px 0">${f.gz?'Official Gazette copy':'Consolidated copy'}</div>
+  ${pdfTools(f.f,pdfName(d,f))}
+  <div class="row" style="margin:8px 0"><span class="t2 f1" id="pdfinfo">Opening…</span><label class="t2" for="pgo">Page</label><input id="pgo" class="field bd" inputmode="numeric" style="width:72px;height:40px" aria-label="Go to page"><button class="btn" data-act="pzoom" data-z="-1" aria-label="Smaller">−</button><button class="btn" data-act="pzoom" data-z="1" aria-label="Larger">+</button></div></div>
+  <div class="pages" id="pdfpages" style="overflow-x:auto;align-items:center"></div>`}
+let PV=null;
+async function pdfView(a){const f=a.file?{f:a.file,page:1}:A[a.d||S.lastAct].pdfs[a.pi||0];const box=$('#pdfpages');if(!box)return;
+  try{if(!window.pdfjsLib)throw new Error('PDF viewer not loaded – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
+    const key=f.f;if(!PV||PV.key!==key){PV={key,doc:await pdfjsLib.getDocument({data:new Uint8Array(await(await fetch(f.f)).arrayBuffer())}).promise,zoom:PV?PV.zoom:1}}const doc=PV.doc;const n=doc.numPages;$('#pdfinfo').textContent=`${n} pages`;
+    const W=Math.min(box.clientWidth-28,900)*PV.zoom;const first=await doc.getPage(1);const vp1=first.getViewport({scale:1});const H=W*vp1.height/vp1.width;
+    box.innerHTML=Array.from({length:n},(_,k)=>`<div class="pg" data-n="${k+1}" style="width:${W}px;height:${H}px;background:#fff;box-shadow:0 2px 8px #0003;position:relative;flex:none"><span class="t2" style="position:absolute;top:6px;right:8px">${k+1}</span></div>`).join('');
+    const drawn=new Set();const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;const k=+el.dataset.n;if(drawn.has(k))continue;drawn.add(k);
+      doc.getPage(k).then(pg=>{const vp=pg.getViewport({scale:1});const sc=W/vp.width;const dpr=Math.min(2,window.devicePixelRatio||1);const v2=pg.getViewport({scale:sc*dpr});const cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;cv.style.width=W+'px';cv.style.height=(W*vp.height/vp.width)+'px';el.style.height=cv.style.height;el.prepend(cv);return pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise}).catch(()=>{})}},{rootMargin:'600px 0px'});
+    box.querySelectorAll('.pg').forEach(x=>io.observe(x));
+    const go=p=>{const el=box.querySelector(`.pg[data-n="${Math.max(1,Math.min(n,p))}"]`);if(el)el.scrollIntoView({block:'start'})};
+    $('#pgo').onchange=e=>go(+e.target.value);{const jp=a.page||f.page;if(jp>1&&!a.noJump)setTimeout(()=>go(jp),50)}}
+  catch(e){box.innerHTML=`<div class="note">Could not open the PDF (${esc(e.message)}).</div>`}}
+const TOPICS=['Definitions','Registration','Responsibilities of producer','Extended producer responsibility certificate','Environmental compensation','Verification and audit','Steering Committee','Annual returns','Centralised online portal','Appeal'];
+function bestUnit(d,topic){const tw=words(topic).map(stem).filter(w=>w.length>2&&!['the','and','for','under','with'].includes(w));let best=null,bs=0.5;
+  for(const u of d.units){if(u.kind!=='rule')continue;let sc=tw.reduce((a2,w)=>a2+(u._h.includes(w.slice(0,9))?3:0),0)-u._h.length/80;if(tw[0]&&u._h.startsWith(tw[0].slice(0,9)))sc+=2;if(sc>bs){bs=sc;best=u}}return best}
+const CSTOP=new Set('the of and to in or a an by be for any such as with on shall may under this these from at is are its which that who whom other than not all each per'.split(' '));
+function cmpParas(r){const d=A[r.d];const u=d&&d.units.find(x=>x.no===r.u);if(!u)return [];if(!r.p)return u.paras;
+  const out=[];let on=false;for(const p of u.paras){const pp=p.path||'';if(pp.startsWith(r.p)){on=true;out.push(p);continue}if(on){if(pp&&!pp.startsWith(r.p))break;const tx=plain(p.text).trim();if(tx.length>6&&tx===tx.toUpperCase()&&/[A-Z]{4}/.test(tx))break;out.push(p)}}return out.length?out:u.paras}
+function bigr(t){const w=words(plain(t)).filter(x=>!CSTOP.has(x)).map(stem);const b=new Set();for(let i=0;i<w.length-1;i++)b.add(w[i]+' '+w[i+1]);return b}
+VIEWS.compare=a=>{const T=DATA.compare||[];const ti=a.t!=null?a.t:0;const tp=T[ti];if(!tp)return `${topbar('Compare across Rules')}<div class="sec"><div class="empty">No topics.</div></div>`;
+  const avail=tp.rules.filter(r=>r.refs.some(f=>A[f.d]));const on=(a.on||avail.slice(0,Math.min(3,avail.length)).map(r=>r.k)).filter(k=>avail.some(r=>r.k===k));const hl=a.hl!==0;
+  const groups=[...new Set(T.map(x=>x.g))];
+  const sel=avail.filter(r=>on.includes(r.k));
+  // paragraph texts per selected rule
+  const blocks=sel.map(r=>({r,items:r.refs.filter(f=>A[f.d]).map(f=>({f,paras:cmpParas(f)}))}));
+  let rx=null;try{rx=hl&&tp.kw?new RegExp(tp.kw,'i'):null}catch(e){rx=null}
+  const hlt=t=>{const x=plain(t);if(!rx)return esc(x);return x.split(/(?<=[.;:—])\s+(?=[(\[A-Z0-9“"'])/).map(seg=>rx.test(seg)?`<mark class="csim">${esc(seg)}</mark>`:esc(seg)).join(' ')};
+  const cards=blocks.map((b,bi)=>{const d0=A[b.r.k]||A[b.items[0].f.d];return `<div class="panel" style="gap:8px"><div class="row" style="gap:10px;align-items:center">${dcode(d0)}<span class="f1"><span class="t1" style="font-weight:600">${esc(d0.title)}</span></span></div>
+    ${b.items.map(it=>{const d=A[it.f.d];const u=d.units.find(x=>x.no===it.f.u);const lab=u.kind==='rule'?`${d.label} ${u.no}${it.f.p}`:u.no;
+      return `<div style="border-top:1px solid var(--bd,#0001);padding-top:8px"><div class="row" style="justify-content:space-between;gap:8px"><span class="kick">${esc(lab)}${u.kind==='rule'&&u.title?' – '+esc(u.title.slice(0,80)):''}${d.id!==d0.id?' ('+esc(d.short)+')':''}</span><button class="xr" data-go="${d.id}|${esc(u.no)}"${it.f.p?` data-path="${esc(it.f.p)}"`:''} style="font-weight:600;flex:none">Open ›</button></div>
+      <div style="font:15px/1.55 'Source Serif 4',serif">${(()=>{const P=it.paras.slice(0,60);const rp=p=>p.t==='pre'?`<pre style="font-size:12px;overflow-x:auto;border-radius:6px">${rx&&rx.test(plain(p.text))?`<mark class="csim">${esc(plain(p.text))}</mark>`:esc(plain(p.text))}</pre>`:`<p style="margin:0 0 8px;padding:2px 0;margin-left:${(p.lvl>1?(p.lvl-1)*14:0)}px">${hlt(p.text)}</p>`;const more=it.paras.length>60?'<span class="t2">… open to read the rest</span>':'';
+        let n=0,c=0;for(const p of P){c+=plain(p.text).length;n++;if(c>420)break}
+        if(P.length<=n||c<650&&P.length<=4)return P.map(rp).join('')+more;
+        let prev=P.slice(0,n),lab='';if(rx){const hit=P.filter(p=>rx.test(plain(p.text)));if(hit.length){prev=hit.slice(0,4);lab=`<div class="t2" style="margin:-2px 0 6px">Parts about this topic${hit.length>4?` (4 of ${hit.length})`:''}:</div>`}}
+        if(prev.length>=P.length)return P.map(rp).join('')+more;
+        return `<div class="cprev">${lab}${prev.map(rp).join('')}</div><div class="cmore" hidden>${P.map(rp).join('')}${more}</div><button class="chip" data-act="cexp" data-n="${P.length}" style="margin-top:2px">Show full text ▾</button>`})()}</div></div>`}).join('')}</div>`}).join('');
+  return `${topbar('Compare across Rules')}<div class="sec">
+  <label class="t2" for="ctopic">Topic</label><select id="ctopic" class="field bd" style="margin:6px 0 10px">${groups.map(g=>`<optgroup label="${esc(g)}">${T.map((x,ii)=>x.g===g?`<option value="${ii}" ${ii===ti?'selected':''}>${esc(x.t)} (${x.rules.length})</option>`:'').join('')}</optgroup>`).join('')}</select>
+  <div class="t2" style="margin-bottom:6px">${avail.length} Rules have this topic – choose two or more:</div>
+  <div class="chips" style="margin-bottom:10px">${avail.map(r=>`<button class="chip ${on.includes(r.k)?'on':''}" data-act="ctog" data-k="${r.k}">${esc(r.lab)}</button>`).join('')}</div>
+  <label class="opt" style="min-height:0;font-size:14px;margin-bottom:6px"><input type="checkbox" id="chl" ${hl?'checked':''}>Highlight the parts about this topic</label>
+  ${hl?'<div class="t2" style="margin-bottom:10px"><mark class="csim" style="padding:0 6px">light green</mark> marks the sentences that deal with this topic in each Rules.</div>':''}
+  ${sel.length<2?'<div class="note" style="margin-bottom:10px">Select at least two Rules to compare.</div>':''}${cards}</div>`};
+after.compare=a=>{$('#ctopic').onchange=e=>{S.args={t:+e.target.value,hl:a.hl};render()};$('#chl').onchange=e=>{S.args=Object.assign({},a,{hl:e.target.checked?1:0});render()}};
+VIEWS.forms=a=>{const f=a.f||'all';const items=[];ACTS.forEach(d=>d.units.forEach(u=>{if((u.kind==='schedule'&&f!=='form')||(u.kind==='form'&&f!=='schedule'))items.push([d,u])}));
+  return `${topbar('Forms & Schedules')}<div class="sec"><div class="chips" style="margin-bottom:10px">${[['all','All'],['schedule','Schedules'],['form','Forms']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="ff" data-f="${k}">${l}</button>`).join('')}</div><input class="field bd" id="ffq" placeholder="Filter, e.g. annual return" aria-label="Filter" style="margin-bottom:10px">
+  <div id="flist">${items.map(([d,u])=>u.kind==='form'?formItem(d,u,1):`<button class="card" data-go="${d.id}|${esc(u.no)}" data-h="${esc((d.short+' '+u.no+' '+u.title).toLowerCase())}">${dcode(d)}<span><span class="t1">${esc(u.no)}${u.title?' – '+esc(u.title.slice(0,90)):''}</span><br><span class="t2">${esc(d.short)}${u.kind==='form'?' · opens in the original PDF':''}</span></span></button>`).join('')}</div></div>`};
+after.forms=()=>{$('#ffq').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#flist .card,#flist .it').forEach(x=>x.style.display=x.dataset.h.includes(q)?'':'none')}};
+VIEWS.saved=a=>{const f=a.f||'all';const it=saved.filter(s=>f==='all'||(f==='note'&&s.note)||(f==='hl'&&s.hl));
+  return `${topbar('Saved')}<div class="sec"><div class="row" style="margin-bottom:10px"><div class="chips f1">${[['all','All ('+saved.length+')'],['note','With notes'],['hl','Highlights']].map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="sf" data-f="${k}">${l}</button>`).join('')}</div></div>
+  ${it.length?`<button class="btn" style="width:100%;margin-bottom:12px" data-act="expall">${ic('copy')}Copy all saved text with notes</button>`:''}
+  ${it.map(s=>{const d=A[s.d]||GUIDES.find(g=>g.id===s.d);if(!d)return '';const isG=!A[s.d];const u=!isG&&d.units.find(x=>x.no===s.u);const lbl=isG?d.type:(u?unitLabel(d,u):s.u);return `<div class="card col" style="cursor:default"><div class="row" style="justify-content:space-between"><span class="kick">${esc(isG?'Guideline':d.short)} · ${esc(lbl)}${s.p!=null&&u&&u.paras[s.p]&&u.paras[s.p].path?' '+esc(u.paras[s.p].path):''}</span><button class="ib" data-act="unsave" data-k="${esc(s.k)}" aria-label="Remove">${ic('bin')}</button></div>
+  <button class="xr" style="text-align:left;text-decoration:none;color:var(--ink);font-weight:600" ${isG?`data-g="${esc(s.d)}"`:`data-go="${s.d}|${esc(s.u)}"`}>${esc(isG?d.title:(u?(u.title||u.no):s.u))}</button>${s.hl?'<span class="t2">Highlighted paragraph</span>':''}${s.note?`<div class="mynote" style="margin:0">${esc(s.note)}</div>`:''}<span class="t2">${esc(new Date(s.t).toLocaleDateString())}</span></div>`}).join('')||'<div class="empty">Nothing saved yet. Use the bookmark in a rule, or tap a paragraph to highlight it or add a note.</div>'}</div>`};
+function fontPick(){const o=k=>FONTS.map(([f])=>`<option ${((k==='sff'?prefs.sff||prefs.ff:prefs.ff)||'Source Serif 4')===f?'selected':''}>${f}</option>`).join('');return `<div class="row"><label class="lbl f1" for="ff">Font – Acts &amp; Rules</label><select id="ff" class="field" style="height:40px;max-width:55%">${o('ff')}</select></div><div class="row"><label class="lbl f1" for="sff">Font – Schedules</label><select id="sff" class="field" style="height:40px;max-width:55%">${o('sff')}</select></div>`}
+VIEWS.settings=()=>`${topbar('Settings')}<div class="sec">
+  <div class="panel"><b>Mode</b><div class="seg light"><button class="${prefs.mode==='light'?'on':''}" data-act="pm" data-v="light">Light</button><button class="${prefs.mode==='reader'?'on':''}" data-act="pm" data-v="reader">Reader</button><button class="${prefs.mode==='dark'?'on':''}" data-act="pm" data-v="dark">Dark</button></div>${prefs.mode==='reader'?`<label class="t2" for="sep">Sepia depth</label><input type="range" id="sep" min="0" max="100" value="${prefs.sep??40}" style="width:100%;accent-color:var(--ln)">`:''}</div>
+  <div class="panel" style="opacity:${prefs.mode==='dark'?.5:1}"><b>Colour <span class="t2">(light and reader modes)</span></b><div class="sw">${[['teal','Teal','#0F4C4A'],['navy','Navy','#1F3A68'],['maroon','Maroon','#6E2433'],['brown','Brown','#6B4513'],['green','Green','#2E5E2A'],['indigo','Indigo','#3B3A7A'],['plum','Plum','#5E2A5C'],['slate','Slate','#36434F'],['ocean','Ocean','#0D5A80'],['rust','Rust','#8A3B12'],['olive','Olive','#525A1E'],['charcoal','Charcoal','#2B2B2B']].map(([k,l,h])=>`<button data-act="pa" data-v="${k}" aria-label="${l}"><span style="background:${h};box-shadow:${prefs.acc===k?`0 0 0 3px var(--sf),0 0 0 5px ${h}`:'none'}"></span>${l}</button>`).join('')}</div></div>
+  <div class="panel"><b>Reading text</b><div class="row"><button class="btn" data-act="fs" data-v="-1" aria-label="Smaller text">A–</button><div class="f1" style="height:6px;background:var(--bd);border-radius:3px"><div style="width:${(prefs.fs-13)/9*100}%;height:6px;background:var(--ln);border-radius:3px"></div></div><button class="btn" data-act="fs" data-v="1" aria-label="Larger text" style="font-size:18px">A+</button></div>
+  <div class="seg light">${['Compact','Normal','Relaxed'].map(l=>`<button class="${prefs.lh===l?'on':''}" data-act="lh" data-v="${l}">${l}</button>`).join('')}</div>
+  ${fontPick()}<p style="margin:0;font-family:var(--ff);font-size:var(--fs);line-height:var(--lh);background:var(--sf2);border-radius:8px;padding:10px">(1) This is how rule text will look at this size and spacing.</p></div>
+  <div class="panel"><b>About this version</b><span class="t2">Working preview built ${esc(DATA.built)}. ${ACTS.length} Acts &amp; Rules, ${GUIDES.length} guidelines and circulars. Text consolidated from the official Gazette notifications (principal plus amendments), with our own amendment notes; where a Gazette copy is not yet in the library, the reference is taken from the consolidated text. Gazette PDFs are bundled under Original PDF. Your saved items, notes, settings and added PDFs are kept in this browser only.</span><span class="t2" style="border-top:1px solid var(--bd);padding-top:8px"><b>Note:</b> Developed by Uday Chaudhari for learning and for personal or internal reference use among colleagues. It is not an official publication of the Ministry or any authority, and is not distributed through any app store. Text is compiled from public notifications with care, but errors are possible – please rely on the official Gazette for any decision or legal purpose.</span><button class="btn" data-act="reset">Clear my saved data</button></div></div>`;
+after.settings=()=>{const se=$('#sep');if(se)se.oninput=e=>{prefs.sep=+e.target.value;applyPrefs()};['ff','sff'].forEach(k=>{const el=$('#'+k);if(el)el.onchange=e=>{prefs[k]=e.target.value;applyPrefs()}})};
+VIEWS.library=a=>{const sec=a.sec||1;const list=sec===1?DATA.acts.concat(userDocs.filter(d=>d.section===1)):DATA.guides.concat(userDocs.filter(d=>d.section===2));
+  return `${topbar('Library')}<div class="sec"><div class="seg light" style="margin-bottom:12px"><button class="${sec===1?'on':''}" data-act="lsec" data-v="1">Acts &amp; Rules</button><button class="${sec===2?'on':''}" data-act="lsec" data-v="2">Guidelines &amp; Circulars</button></div>
+  <label class="card col" style="border:2px dashed var(--ln);background:var(--tint);align-items:center;text-align:center;color:var(--ln)">${ic('up')}<b>${sec===1?'Add an Act, Rule or amendment notification':'Add a guideline, SOP, circular or order'}</b><span class="t2">PDF from phone storage, Downloads or Drive</span><input type="file" accept="application/pdf" id="upl" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  ${sec===1?'<div class="note" style="margin-bottom:12px">An amendment notification is merged into its Rule, not kept as a separate file. For now, send amendments to me and I will merge them; added Acts and Rules are split into rules automatically.</div>':''}
+  <div id="prog"></div>
+  ${sec===1?'<div class="t2" style="margin:0 2px 10px">Built-in Acts and Rules are part of the app and cannot be deleted. Acts and Rules you add yourself can be deleted.</div>':''}${list.map(d=>{const h=(sec===2||d.user)&&hidden.includes(d.id);const m=meta[d.id]||{};return `<div class="card" style="cursor:default;opacity:${h?.5:1}"><span class="f1"><span class="t1">${esc(m.title||d.title)}</span><br><span class="t2">${d.user?'Added by you':'Built-in'}${sec===2?' · '+esc(m.type||d.type):''}${h?' · removed':''}</span></span>
+  ${sec===2&&!h?`<button class="ib" data-act="gedit" data-g="${esc(d.id)}" aria-label="Edit details and tags">${ic('edit')}</button>`:''}
+  ${sec===1&&!d.user?'':h?`<button class="btn" data-act="restore" data-id="${esc(d.id)}">Restore</button>`:`<button class="ib" data-act="del" data-id="${esc(d.id)}" aria-label="Delete">${ic('bin')}</button>`}</div>`}).join('')}</div>`};
+after.library=a=>{$('#upl').onchange=e=>{const f=e.target.files[0];if(f)ingest(f,a.sec||1)}};
+// ---------- Section 2 ----------
+const TYPES=[['SOP','SOPs'],['Guideline','Guidelines'],['Circular','Circulars'],['Direction','Directions'],['Order','Orders']];
+function gcard(g){return `<button class="card col" data-g="${esc(g.id)}"><span class="row" style="justify-content:space-between"><span class="typ T-${esc(g.type)}">${esc(g.type.toUpperCase())}</span><span class="t2">${esc(g.issuer)}${g.date?' · '+esc(g.date):''}</span></span><span class="t1">${esc(g.title)}</span>${(g.under||[]).length?`<span class="t2" style="color:var(--ln);font-weight:600">Under: ${g.under.map(([a,b])=>A[a]?esc(A[a].short+(b?' '+(/^\d/.test(b)?A[a].label+' '+b:b):' Rules')):'').join(', ')}</span>`:''}<span class="t2">${(g.tags||[]).map(t=>'#'+esc(t)).join('  ')}${g.full?'':' · link to official copy'}</span></button>`}
+function searchGuides(q){const ws=words(q).map(stem);return GUIDES.filter(g=>{const t=(g.title+' '+(g.desc||'')+' '+(g.tags||[]).join(' ')+' '+(g.sections||[]).map(s=>s.h+' '+s.paras.map(p=>plain(p.text)).join(' ')).join(' ')).toLowerCase();return ws.length&&ws.every(w=>t.includes(w))})}
+VIEWS.ghome=()=>{const tags=[...new Set(GUIDES.flatMap(g=>g.tags||[]))];return `
+<div class="hero"><div class="seg"><button data-act="sec1">Acts &amp; Rules</button><button class="on">Guidelines &amp; Circulars</button></div>
+ <div class="brand"><div><small>Guidelines, circulars, SOPs, directions</small><b>EPR Rules Search</b></div><span class="badge">${GUIDES.length} docs</span></div>
+ <form class="row" id="gForm"><input id="gq" class="field" placeholder="Search guidelines, circulars, SOPs" aria-label="Search guidelines"><button class="go" aria-label="Search">${ic('search')}</button></form>
+ ${GUIDES.length?'':'<!--'}<div class="row"><label class="lbl" for="gu" style="white-space:nowrap">Under Rule</label><select id="gu" class="field" style="height:42px"><option value="">All Rules</option>${ACTS.filter(d=>guidesFor(d.id).length).map(d=>`<option value="${d.id}">${esc(d.short)} (${guidesFor(d.id).length})</option>`).join('')}</select></div>
+ ${GUIDES.length?'':'-->'}<label class="opt" style="min-height:0;font-size:13px"><input type="checkbox" id="gboth" ${GUIDES.length?'':'checked'}>Also search Acts &amp; Rules</label></div>
+<div class="sec"><div class="t2" style="text-align:center">${GUIDES.length?`${GUIDES.length} guidelines &amp; circulars in the app · open them from <button class="lnk" data-tab="browse">Browse</button>`:'No guidelines or circulars yet – add them from the Library.'}</div></div>`};
+VIEWS.bhome=a=>{const sec=S.bsec||S.sec||1;const seg=`<div class="seg light" style="margin:12px 0 4px"><button class="${sec===1?'on':''}" data-act="bsec" data-s="1">Acts &amp; Rules</button><button class="${sec===2?'on':''}" data-act="bsec" data-s="2">Guidelines &amp; Circulars</button></div>`;
+  const card=d=>`<button class="card" data-act="browse" data-d="${d.id}"><span class="code">${esc(codeOf(d))}</span><span><span class="t1">${esc(d.title)}</span><br><span class="t2">${esc(d.upto||'')}</span></span></button>`;
+  if(sec===1){const acts=ACTS.filter(d=>d.kind==='Act'),epr=ACTS.filter(d=>d.parent),rules=ACTS.filter(d=>d.kind!=='Act'&&!d.parent);
+    return `<div class="top"><h1>Browse</h1></div><div class="sec" style="padding-top:0">${seg}<input class="field bd" id="bq" placeholder="Filter Acts &amp; Rules" aria-label="Filter" style="margin-top:8px"></div>
+    <div class="sec"><div class="grid2"><button class="tile" data-act="compare">${ic('cmp')}<b>Compare Rules</b></button><button class="tile" data-act="forms">${ic('tbl')}<b>Forms &amp; Schedules</b></button></div></div>
+    <div class="sec" id="bcards"><div class="h3">Acts (${acts.length})</div>${acts.map(card).join('')}<div class="h3" style="margin-top:14px">Rules (${rules.length})</div>${rules.map(card).join('')}${epr.length?`<div class="h3" style="margin-top:14px">EPR documents taken from Rules (${epr.length})</div>${epr.map(card).join('')}`:''}</div>`}
+  const tags=[...new Set(GUIDES.flatMap(g=>g.tags||[]))];
+  return `<div class="top"><h1>Browse</h1></div><div class="sec" style="padding-top:0">${seg}</div>
+  ${GUIDES.length?'':`<div class="sec"><div class="panel" style="text-align:center;align-items:center"><b>No guidelines or circulars yet</b><span class="t2">Add guidelines, circulars, SOPs, directions or orders as PDFs. They will be listed here and linked to their Rules.</span><button class="btn pri" data-act="golib2">${ic('up')}Add from Library</button></div></div>`}
+  <div class="sec"><div class="grid2">${TYPES.map(([k,l])=>{const n=GUIDES.filter(g=>g.type===k).length;return n?`<button class="tile" data-act="gtype" data-t="${k}"><span class="typ T-${k}">${k.slice(0,3).toUpperCase()}</span><span><b>${l}</b><br><span class="t2">${n} document${n>1?'s':''}</span></span></button>`:''}).join('')}</div></div>
+  ${tags.length?`<div class="sec"><div class="h3">By topic</div><div class="chips">${tags.map(t=>`<button class="chip" data-act="gtag" data-t="${esc(t)}"># ${esc(t)}</button>`).join('')}</div></div>`:''}
+  ${GUIDES.length?`<div class="sec"><div class="h3">All documents (${GUIDES.length}) · newest first</div>${GUIDES.slice().sort((a,b)=>dateNum(b)-dateNum(a)).map(gcard).join('')}</div>`:''}`};
+after.bhome=()=>{const q=$('#bq');if(q)q.oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#bcards .card').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(v)?'':'none')}};
+const MON={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+function dateNum(g){const m=(g.date||'').toLowerCase().match(/(?:(\d{1,2})\s+)?([a-z]+)\s+(\d{4})/);return m?(+m[3])*400+(MON[m[2]]||0)*32+(+(m[1]||1)):0}
+after.ghome=()=>{$('#gForm').onsubmit=e=>{e.preventDefault();const q=$('#gq').value.trim();if(!q)return;const gu=$('#gu');if($('#gboth').checked){S.lastQ={q};go('results',{q,withG:1})}else go('glist',{q,under:gu?gu.value:''})};const gu=$('#gu');if(gu)gu.onchange=e=>go('glist',{under:e.target.value})};
+VIEWS.glist=a=>{let g=GUIDES.slice();if(a.q)g=searchGuides(a.q);if(a.under)g=g.filter(x=>(x.under||[]).some(u=>u[0]===a.under&&(!a.no||u[1]===a.no)));if(a.tag)g=g.filter(x=>(x.tags||[]).includes(a.tag));if(a.type)g=g.filter(x=>x.type===a.type);
+  g.sort((x,y)=>a.sort==='old'?dateNum(x)-dateNum(y):dateNum(y)-dateNum(x));
+  const f=[a.q&&`“${a.q}”`,a.under&&A[a.under]&&`Under ${A[a.under].short}${a.no?' '+(/^\d/.test(a.no)?A[a.under].label+' '+a.no:a.no):''}`,a.tag&&'#'+a.tag].filter(Boolean);
+  return `${topbar('',{crumb:[['Guidelines & Circulars','data-act="crhome" data-s="2"'],[`${g.length} documents`]]})}<div class="sec"><div class="chips" style="margin-bottom:10px"><button class="chip ${a.type?'':'on'}" data-act="gt" data-t="">All</button>${TYPES.map(([k,l])=>`<button class="chip ${a.type===k?'on':''}" data-act="gt" data-t="${k}">${l}</button>`).join('')}</div>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="chips">${f.map(x=>`<span class="chip soft">${esc(x)}</span>`).join('')}</span><button class="chip" data-act="gsort">${a.sort==='old'?'Oldest':'Newest'} ▾</button></div>${g.map(gcard).join('')||'<div class="empty">No documents match.</div>'}</div>`};
+after.greader=a=>{const g=GUIDES.find(x=>x.id===a.id);if(g&&g.pdf&&(a.v==='pdf'))pdfView({file:g.pdf,noJump:a.noJump})};
+VIEWS.greader=a=>{const g=GUIDES.find(x=>x.id===a.id);if(a.open==null){const k=(g.sections||[]).findIndex(x=>x.h!=='Cover and contents');a.open=k<0?0:k}const view=a.v||(g.full?'text':'info');const isS=saved.some(s=>s.d===g.id);
+  return `${topbar('',{crumb:[['Guidelines & Circulars','data-act="crhome" data-s="2"'],[g.type,`data-act="gtype" data-t="${esc(g.type)}"`],[g.title.slice(0,40)+(g.title.length>40?'…':'')]],actions:`<button class="ib" data-act="gedit" data-g="${esc(g.id)}" aria-label="Edit details and tags">${ic('edit')}</button><button class="ib" data-act="gsave" aria-label="Save" style="color:${isS?'var(--ln)':'inherit'}"><svg class="ic" viewBox="0 0 24 24" style="fill:${isS?'currentColor':'none'}">${I.save}</svg></button><button class="ib" data-act="gshare" aria-label="Share">${ic('share')}</button>`})}
+  <div class="rtitle"><span class="typ T-${esc(g.type)}">${esc(g.type.toUpperCase())}</span> <span class="t2">Issued by ${esc(g.issuer)}${g.date?' · '+esc(g.date):''}${g.ref?' · '+esc(g.ref):''}</span><h2>${esc(g.title)}</h2>
+  <div class="chips" style="margin-top:10px;align-items:center"><span class="t2">Under</span>${(g.under||[]).map(([d,no])=>A[d]?(no?`<button class="chip soft" data-go="${d}|${esc(no)}">${esc(A[d].short)} ${esc(/^\d/.test(no)?A[d].label+' '+no:no)} ›</button>`:`<button class="chip soft" data-act="browse" data-d="${d}">${esc(A[d].short)} (whole) ›</button>`):'').join('')}<button class="chip" data-act="gedit" data-g="${esc(g.id)}">${(g.tags||[]).map(t=>'#'+esc(t)).join(' ')} <b style="color:var(--ln)">Edit</b></button></div>
+  ${g.full?`<div class="seg light" style="margin:12px 0 4px"><button class="${view==='text'?'on':''}" data-act="gv" data-v="text">Text by headings</button><button class="${view==='pdf'?'on':''}" data-act="gv" data-v="pdf">Original pages</button></div>`:''}</div>
+  ${!g.full?`<div class="sec"><div class="panel"><b>About this document</b><span style="font:15px/1.55 'Source Serif 4',serif">${esc(g.desc||'')}</span><a class="btn pri" href="${esc(g.url)}" target="_blank" rel="noopener">${ic('ext')}Open official document</a><span class="t2">${esc(new URL(g.url).hostname)}</span></div><div class="note">Full text not loaded yet. Download the PDF and add it under Library › Guidelines &amp; Circulars.</div></div>`:
+  view==='pdf'?((g.pages||[]).length?`<div class="pages">${g.pages.map((p,i)=>`<img src="${esc(p)}" alt="Page ${i+1}" loading="lazy">`).join('')}</div>`:(g.pdf?`<div class="sec" style="padding-top:8px">${pdfTools(g.pdf,(g.title.slice(0,110)+'.pdf').replace(/[\/:*?"<>|]+/g,' '))}<div class="row" style="margin:8px 0"><span class="t2 f1" id="pdfinfo">Opening…</span><label class="t2" for="pgo">Page</label><input id="pgo" class="field bd" inputmode="numeric" style="width:72px;height:40px" aria-label="Go to page"><button class="btn" data-act="pzoom" data-z="-1" aria-label="Smaller">−</button><button class="btn" data-act="pzoom" data-z="1" aria-label="Larger">+</button></div></div><div class="pages" id="pdfpages" style="overflow-x:auto;align-items:center"></div>`:g.url?`<div class="sec"><div class="panel" style="align-items:center;text-align:center"><b>Original PDF</b><a class="btn pri" href="${esc(g.url)}" target="_blank" rel="noopener">${ic('ext')}Open official document</a></div></div>`:'<div class="sec"><div class="note">No original file is attached to this document.</div></div>')):
+  `${g.ocr?'<div class="sec"><div class="note">This text was read from a scanned copy by OCR. Check names and numbers against the original pages.</div></div>':''}<div style="margin-top:8px">${(g.sections||[]).map((s,i)=>`<div class="acc"><button data-act="acc" data-i="${i}" aria-expanded="${i===(a.open??0)}" style="padding-left:${18+(s.lvl>1?14*(s.lvl-1):0)}px"><span>${esc(s.h)}</span><span>${i===(a.open??0)?'–':'+'}</span></button>${i===(a.open??0)?`<div class="body">${s.paras.map(p=>p.t==='pre'?`<pre>${esc(p.text)}</pre>`:`<p>${esc(plain(p.text))}</p>`).join('')}</div>`:''}</div>`).join('')}</div>`}`};
+function editSheet(id,isNew,payload){const g=isNew?payload:GUIDES.find(x=>x.id===id);const tags=[...new Set(GUIDES.flatMap(x=>x.tags||[]).concat(g.tags||[]))];
+  openSheet(`<h4>${isNew?'Add to Guidelines &amp; Circulars':'Edit document details'}</h4><span class="t2">${isNew?'Filled in from the PDF where possible – please check.':'Changes apply to search, filters and Rule links straight away.'}</span>
+  <label class="t2" for="e_t">Title</label><input id="e_t" class="field bd" value="${esc(g.title)}">
+  <div class="grid2"><div><label class="t2" for="e_y">Type</label><select id="e_y" class="field bd">${TYPES.map(([k])=>`<option ${g.type===k?'selected':''}>${k}</option>`).join('')}</select></div><div><label class="t2" for="e_d">Date issued</label><input id="e_d" class="field bd" value="${esc(g.date||'')}" placeholder="e.g. 10 September 2024"></div>
+  <div><label class="t2" for="e_i">Issued by</label><input id="e_i" class="field bd" value="${esc(g.issuer||'')}" list="iss"><datalist id="iss"><option>CPCB<option>MoEFCC<option>SPCB / PCC</datalist></div><div><label class="t2" for="e_r">Ref. no.</label><input id="e_r" class="field bd" value="${esc(g.ref||'')}"></div></div>
+  <div class="t2">Comes under (links it to the Rule)</div><div class="chips" id="e_u">${(g.under||[]).map(([d,n])=>`<button class="chip on" data-act="eu-del" data-v="${d}|${esc(n)}">${esc((A[d]||{}).short||d)} ${esc(n)} ×</button>`).join('')}</div>
+  <div class="row"><select id="e_ud" class="field bd" aria-label="Rules">${ACTS.map(d=>`<option value="${d.id}">${esc(d.short)}</option>`).join('')}</select><input id="e_un" class="field bd" placeholder="Rule no. (blank = whole)" style="width:45%" aria-label="Rule number"><button class="btn" data-act="eu-add">Add</button></div>
+  <div class="t2">Topic tags</div><div class="chips" id="e_g">${tags.map(t=>`<button class="chip ${(g.tags||[]).includes(t)?'on':''}" data-act="etag" data-v="${esc(t)}">#${esc(t)}</button>`).join('')}</div><div class="row"><input id="e_nt" class="field bd" placeholder="New tag" aria-label="New tag"><button class="btn" data-act="etag-add">Add tag</button></div>
+  <div class="row">${isNew?'':`<button class="btn" data-act="gdel" data-id="${esc(g.id)}" aria-label="Delete document" style="color:var(--del)">${ic('bin')}</button>`}<button class="btn f1" data-act="close">Cancel</button><button class="btn pri f1" data-act="esave">${isNew?'Save to Guidelines':'Save changes'}</button></div>`);
+  S.edit={id,isNew,payload,under:(g.under||[]).slice(),tags:(g.tags||[]).slice()};
+}
+// ---------- uploads ----------
+let PDFLIB=null;
+async function openPdf(file){if(!window.pdfjsLib)throw new Error('PDF reader did not load – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
+// Rebuild lines from positioned text: group by baseline, order left to right, add spaces only where there is a real gap
+async function pdfText(pdf,prog){const pages=[];for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();
+  const its=c.items.filter(it=>it.str&&it.str.trim()!=='').map(it=>({s:it.str,x:it.transform[4],y:it.transform[5],h:Math.abs(it.transform[3])||it.height||10,w:it.width}));
+  its.sort((a,b)=>Math.abs(b.y-a.y)>Math.min(a.h,b.h)*0.5?b.y-a.y:a.x-b.x);
+  const lines=[];let cur=null;
+  for(const it of its){if(!cur||Math.abs(it.y-cur.y)>Math.max(2,it.h*0.5)){cur={y:it.y,parts:[]};lines.push(cur)}cur.parts.push(it)}
+  const out=lines.map(L=>{L.parts.sort((a,b)=>a.x-b.x);let t='',end=null;for(const p of L.parts){if(end!==null){const gap=p.x-end;const cw=p.s.length?p.w/p.s.length:p.h*0.5;if(gap>cw*3)t+='   ';else if(gap>cw*0.25&&!t.endsWith(' ')&&!p.s.startsWith(' '))t+=' '}t+=p.s;end=p.x+p.w}return t.replace(/\s+$/,'')});
+  pages.push(out);prog&&prog(i,pdf.numPages)}return pages}
+// How readable is the extracted text? share of real words, and how many pages have almost no text
+function textQuality(pages){const all=pages.flat().join(' ');const ws=(all.toLowerCase().match(/[a-z]{4,15}/g)||[]);let hit=0;for(const w of ws)if(VOC.has(w)||VOC.has(w.replace(/s$/,''))||COMMON.has(w))hit++;
+  const empty=pages.filter(p=>p.join('').replace(/\s/g,'').length<80).length;const odd=(all.match(/[^\x09\x0a\x0d\x20-\x7e -ɏ‐-‧₹]/g)||[]).length;
+  const wordScore=ws.length?hit/ws.length:0;return {wordScore,emptyShare:empty/pages.length,oddShare:all.length?odd/all.length:1,chars:all.length}}
+const COMMON=new Set('this that with from have will shall which their there these those such been were also into other more than only within under where when about would should could each must between after before upon same both through during without including following provided further section sections guideline guidelines procedure assessment sample samples sampling analysis report table figure annexure point points methodology characterisation characterization composition quantity collected generated generation municipal plastic plastics waste wastes based data value values total average percentage method methods study area areas city cities state states central board pollution control environment environmental management manner purpose purposes required requirement requirements process processing material materials recycling recycled recycler recyclers producer producers'.split(' '));
+let OCRW=null;
+// The English OCR model is shipped as base64 text and placed in the OCR engine's own cache, so it never needs the internet
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('keyval-store');r.onupgradeneeded=()=>r.result.createObjectStore('keyval');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function seedLang(){const db=await idb();const has=await new Promise(ok=>{const q=db.transaction('keyval').objectStore('keyval').get('./eng.traineddata');q.onsuccess=()=>ok(q.result!==undefined);q.onerror=()=>ok(false)});if(has)return;
+  const b64=await (await fetch('ocr/eng-traineddata-gz.b64.txt')).text();const bin=atob(b64.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  await new Promise((ok,no)=>{const tx=db.transaction('keyval','readwrite');tx.objectStore('keyval').put(u,'./eng.traineddata');tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}
+async function ocrPages(pdf,prog,cancel){if(!window.Tesseract){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='ocr/tesseract.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('Text recognition files could not be loaded'));document.head.appendChild(sc)})}
+  const base=new URL('ocr/',location.href).href;
+  if(!OCRW){await seedLang();OCRW=await Tesseract.createWorker('eng',1,{workerPath:base+'worker.min.js',corePath:base,langPath:base.replace(/\/$/,''),gzip:true,workerBlobURL:false})}
+  const pages=[];for(let i=1;i<=pdf.numPages;i++){if(cancel.stop)throw new Error('Stopped');const pg=await pdf.getPage(i);const vp=pg.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+    const r=await OCRW.recognize(cv);pages.push(r.data.text.split('\n'));cv.width=cv.height=0;prog&&prog(i,pdf.numPages)}return pages}
+function splitRules(lines,label){const units=[];let cur={no:'',title:'Preamble & notification',kind:'preamble',paras:[]};const HEAD=/^\[?(\d{1,3}(?:-?[A-Z])?)\.\s+([A-Z“"'][^—–]{2,160}?)\s*[.:]?\s*(?:[—–]|-\s)\s*(.*)$/;let last=0;
+  for(const l of lines){const s=l.trim();if(!s)continue;const m=s.match(HEAD);const n=m?parseInt(m[1]):0;if(m&&n>=last&&n<=last+4){units.push(cur);last=n;cur={no:m[1],title:m[2],kind:'rule',paras:[]};if(m[3])cur.paras.push({t:'p',lvl:0,text:m[3]});continue}
+  const ap=s.match(/^\[?(SCHEDULE|FORM|ANNEXURE)[\s-]*([IVXL\d]*[A-Z]?)\s*\]?$/);if(ap&&last>2){units.push(cur);cur={no:ap[1][0]+ap[1].slice(1).toLowerCase()+(ap[2]?' '+ap[2]:''),title:'',kind:ap[1]==='FORM'?'form':'schedule',paras:[]};continue}
+  const tk=s.match(/^\((\d+|[a-z]{1,4})\)/);const lp=cur.paras[cur.paras.length-1];if(tk||!lp||/[.;:]$/.test(lp.text))cur.paras.push({t:'p',lvl:tk?(/^\d/.test(tk[1])?1:2):0,path:tk&&/^\d/.test(tk[1])?'('+tk[1]+')':undefined,text:s});else lp.text+=' '+s}
+  units.push(cur);return units.filter(u=>u.paras.length||u.kind!=='preamble')}
+async function ingest(file,sec){const pr=$('#prog');const bar=(t,pc)=>{pr.innerHTML=`<div class="panel"><b>${esc(file.name)}</b><div style="height:6px;background:var(--bd);border-radius:3px"><div style="width:${pc}%;height:6px;background:var(--ln);border-radius:3px"></div></div><span class="t2">${esc(t)}</span>${S.cancel?'<button class="btn" data-act="ocrstop">Stop</button>':''}</div>`};
+  try{bar('Opening the PDF…',3);const pdf=await openPdf(file);let pages=await pdfText(pdf,(i,n)=>bar(`Reading text – page ${i} of ${n}`,i/n*100));
+    const q=textQuality(pages);const poor=q.chars<200||q.emptyShare>0.5||q.wordScore<0.55||q.oddShare>0.05;
+    if(poor){const why=q.chars<200||q.emptyShare>0.5?'This looks like a scanned PDF – most pages have no text layer.':`The text inside this PDF is not reliable (only ${Math.round(q.wordScore*100)}% of words are readable). It was probably scanned with poor text recognition, or uses fonts that don't convert to text.`;
+      const go=await new Promise(res=>{pr.innerHTML=`<div class="panel"><b>${esc(file.name)}</b><span>${esc(why)}</span><span class="t2">Text recognition (OCR) reads each page as an image. It runs on this device, takes roughly 3–8 seconds per page (${pdf.numPages} pages), and needs no internet after the first use.</span><div class="row"><button class="btn f1" id="ocrNo">Keep current text</button><button class="btn pri f1" id="ocrYes">Read with OCR</button></div></div>`;$('#ocrYes').onclick=()=>res(true);$('#ocrNo').onclick=()=>res(false)});
+      if(go){S.cancel={stop:false};const t0=Date.now();pages=await ocrPages(pdf,(i,n)=>{const el=(Date.now()-t0)/i;bar(`Text recognition – page ${i} of ${n} · about ${Math.ceil(el*(n-i)/60000)} min left`,i/n*100)},S.cancel);S.cancel=null;const q2=textQuality(pages);toast(`OCR done – ${Math.round(q2.wordScore*100)}% of words readable`)}}
+    const lines=pages.flat().filter(l=>!/[ऀ-ॿ]/.test(l));
+    const id='u'+Date.now();let title=file.name.replace(/\.pdf$/i,'').replace(/^\d+_/,'').replace(/[_-]+/g,' ').trim();
+    {const t=[];for(const l of (pages[0]||[])){const x=l.trim().replace(/\s{2,}/g,' ');if(!x){if(t.length)break;continue}if((/central pollution|ministry of|government of|website|^version|^\(|parivesh|^\d|contents|\b(19|20)\d\d\b|delhi|^cpcb$|^gpgb$/i.test(x)||/^[a-z]/.test(x))&&!/^guidelines?|^standard|^sop/i.test(x)){if(t.length)break;continue}t.push(x);if(t.join(' ').length>180)break}
+     const tt=t.join(' ');if(tt.length>=15&&tt.length<=220&&/[a-z]/.test(tt)&&/guideline|\bsop\b|standard operating|procedure|notice|circular|direction|order|manual|framework|protocol|guidance/i.test(tt))title=tt.replace(/\s+/g,' ')}
+    if(sec===1){const units=splitRules(lines,'Rule');const d={id,user:true,section:1,title,short:title.split(' ').slice(0,2).join(' '),kind:'Rules',label:'Rule',upto:'Added by you',notes:{},defs:{},units};userDocs.push(d);if(!LS.set('userdocs',userDocs)){userDocs.pop();pr.innerHTML='<div class="note">Too large to keep in this browser. In the Android app there is no such limit.</div>';return}prep();pr.innerHTML=`<div class="note">Added “${esc(title)}” with ${units.filter(u=>u.kind==='rule').length} rules. Find it on Home.</div>`;render()}
+    else{let secs=splitHeadings(lines);if(secs.filter(x=>x.h!=='Cover and contents').length<3||pdf.numPages<=4)secs=[{h:'Full text',lvl:0,paras:splitHeadings(['1 Full text'].concat(lines)).flatMap(x=>x.paras)}];
+      const all=lines.join(' ');const low=all.toLowerCase().replace(/\s*\([^)]{1,12}\)\s*/g,' ').replace(/\s+/g,' ');const scored=ACTS.filter(d=>!d.parent).map(d=>{const key=d.title.replace(/,\s*\d{4}$/,'').replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+/g,' ').trim().toLowerCase();const key2=d.title.replace(/,\s*\d{4}$/,'').replace(/\s+/g,' ').trim().toLowerCase();const n=low.split(key).length-1+(key2!==key?low.split(key2).length-1:0)+(low.split(d.short.toLowerCase()+' rules').length-1);return [d,n]}).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,2);
+      const under=scored.map(([d])=>{const cnt={};for(const m of all.matchAll(new RegExp(`\\b${d.label}\\s+(\\d{1,3}(?:-?[A-Z])?)`,'gi'))){const k=m[1].toUpperCase();if(d.units.some(u=>u.no===k))cnt[k]=(cnt[k]||0)+1}const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return [d.id,best?best[0]:'']});
+      const dm=all.slice(0,2500).match(/(\b(?:[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December),?\s+\d{4})|((?:January|February|March|April|May|June|July|August|September|October|November|December),?\s+\d{4})/i);const head=all.slice(0,4000);
+      const g={id,user:true,section:2,type:/\bSOP\b|standard operating/i.test(head)?'SOP':/circular/i.test(head)?'Circular':/direction/i.test(head)?'Direction':/office order/i.test(head)?'Order':'Guideline',issuer:/Ministry of Environment/i.test(all.slice(0,700))&&!/Central Pollution Control Board/i.test(all.slice(0,300))?'MoEFCC':/Central Pollution Control Board|CPCB/i.test(head)?'CPCB':/Ministry of Environment/i.test(head)?'MoEFCC':'',date:dm?(dm[1]||dm[2]).replace(/(\d)(st|nd|rd|th)/,'$1'):'',ref:'',title,under:under.slice(0,3),tags:[],sections:secs,pages:[],full:true};
+      pr.innerHTML='';editSheet(id,true,g)}}
+  catch(e){S.cancel=null;pr.innerHTML=`<div class="note">Could not read this PDF (${esc(e.message)}).</div>`}}
+const SMALLW=new Set('of and the for to in on by or as at a an with under per from its into be'.split(' '));
+function splitHeadings(lines){const zero=new Set();for(const l of lines){const m=l.match(/^\s{0,6}(\d{1,2})\.0\.?\s+[A-Z]/);if(m&&!/\.{3,}|\S\s{3,}\S/.test(l.trim()))zero.add(+m[1])}
+  const secs=[];let cur={h:'Cover and contents',lvl:0,paras:[]},top=0,started=false;
+  for(const raw of lines){const s=raw.trim();if(!s)continue;const m=/\.{3,}|\S\s{3,}\S|\s\d{1,3}$/.test(s)?null:s.match(/^(\d{1,2}(?:\.\d{1,2}){0,2}\.?)\s+([A-Z].{2,110})$/);let ok=false,lvl=1;
+    if(m&&!/\.$/.test(m[2])&&!/\b(shall|should|must|will)\b/.test(m[2])){const ws=m[2].match(/[A-Za-z][A-Za-z'-]*/g)||[];const caps=ws.filter(w=>/^[A-Z]/.test(w)||SMALLW.has(w.toLowerCase())).length/Math.max(1,ws.length);
+      if(caps>=0.5&&ws.length<=13){const parts=m[1].replace(/\.$/,'').split('.');const n=+parts[0];const sub=parts.slice(1).filter(x=>x!=='0');
+        if(!sub.length&&parts.length===1&&zero.size&&(zero.has(n)||!zero.has(n+1))){}else if(!sub.length&&(n===top+1||(!started&&n===1))){ok=true;top=n}else if(sub.length&&n===top&&started){ok=true;lvl=1+sub.length}}}
+    const am=/^(Annexure|ANNEXURE|Appendix|APPENDIX)\b/.test(s)&&s.length<90&&started;
+    if(ok||am){started=true;if(cur.paras.length||cur.h!=='Cover and contents')secs.push(cur);cur={h:ok?m[1].replace(/\.$/,'')+' '+m[2]:s,lvl,paras:[]};continue}
+    const lp=cur.paras[cur.paras.length-1];if(/\S\s{3,}\S/.test(raw.trim())){if(lp&&lp.t==='pre')lp.text+='\n'+raw.trimEnd();else cur.paras.push({t:'pre',text:raw.trimEnd()});continue}
+    if(!lp||lp.t==='pre'||/[.;:]$/.test(lp.text)||/^(\(?[a-z0-9]{1,3}[.)]|[•●▪-])\s/.test(s))cur.paras.push({t:'p',text:s});else lp.text+=(lp.text.endsWith('-')?'':' ')+s}
+  secs.push(cur);return secs.filter(x=>x.paras.length)}
+// ---------- sheets ----------
+function openSheet(html){$('#layer').innerHTML=`<div class="sheet-bg" data-act="bgclose"><div class="sheet" role="dialog" aria-modal="true"><span class="grab"></span>${html}</div></div>`}
+function closeSheet(){$('#layer').innerHTML=''}
+// ---------- read aloud ----------
+let speakIdx=-1;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}speakIdx=-1;const p=$('#player');if(p)p.innerHTML='';document.querySelectorAll('#rbody p.speak').forEach(x=>x.classList.remove('speak'))}
+function speak(from=0){const d=A[S.args.d];const u=d.units.find(x=>x.no===S.args.no);if(!('speechSynthesis' in window)){toast('Read aloud is not available in this browser');return}
+  const ps=[...document.querySelectorAll('#rbody p')];speakIdx=from;const next=()=>{document.querySelectorAll('#rbody p.speak').forEach(x=>x.classList.remove('speak'));if(speakIdx<0||speakIdx>=ps.length){stopSpeak();return}const el=ps[speakIdx];el.classList.add('speak');el.scrollIntoView({block:'center',behavior:'smooth'});const ut=new SpeechSynthesisUtterance(el.textContent);ut.lang='en-IN';ut.rate=S.rate||1;ut.onend=()=>{if(speakIdx>=0){speakIdx++;next()}};speechSynthesis.speak(ut)};
+  $('#player').innerHTML=`<div class="player"><span class="f1"><b style="font-size:13px">Reading aloud · ${esc(unitLabel(d,u))}</b><br><span style="font-size:11px;opacity:.8">Voice: your phone's English voice</span></span><button class="ib" data-act="rate" aria-label="Speed" style="font-weight:700">${S.rate||1}×</button><button class="ib" data-act="stop" aria-label="Stop">${ic('x')}</button></div>`;next()}
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act],[data-go],[data-tab],[data-q],[data-g],[data-fn],[data-def],#rbody p');if(!t)return;
+  if(t.dataset.tab){S.stack=[];if(t.dataset.tab==='home'){go('home',{},false)}else if(t.dataset.tab==='browse'){S.bsec=S.sec||1;go('bhome',{},false)}else go(t.dataset.tab,{},false);return}
+  if(t.dataset.fn){const d=A[S.args.d];openSheet(`<h4>Amendment note ${t.dataset.fn}</h4><div style="font-size:15px">${esc(d.notes[t.dataset.fn])}</div>${gzLinks(d,t.dataset.fn)}<button class="btn" data-act="history">See all changes in this ${esc(d.label.toLowerCase())}</button>`);return}
+  if(t.dataset.def){const d=A[S.args.d];const [ui,pi,term]=d.defs[t.dataset.def];const u=d.units[ui];openSheet(`<span class="kick">Definition · ${esc(unitLabel(d,u))}</span><h4>“${esc(term)}”</h4><div style="font:16px/1.55 'Source Serif 4',serif">${esc(plain(u.paras[pi].text))}</div><button class="btn" data-go="${d.id}|${esc(u.no)}">Open ${esc(unitLabel(d,u))} – ${esc(u.title)} ›</button>`);return}
+  if(t.dataset.go){closeSheet();const [d,no]=t.dataset.go.split('|');{const uu=A[d]&&A[d].units.find(x=>x.no===no);if(uu&&uu.kind==='form'){openForm(d,no);return}}if(t.dataset.hq&&S.view==='results')S.lastQ={q:S.args.q,exact:S.args.exact};openUnit(d,no,t.dataset.path||null,t.dataset.hq);return}
+  if(t.dataset.q){if(S.view==='results'){S.args=Object.assign({},S.args,{q:t.dataset.q});render()}else doSearch(t.dataset.q);return}
+  if(t.dataset.g&&!t.dataset.act){closeSheet();go('greader',{id:t.dataset.g});return}
+  if(t.matches('#rbody p')){if(e.target.closest('button')||t.dataset.p==null)return;const d=A[S.args.d];const u=d.units.find(x=>x.no===S.args.no);paraSheet(d,u,+t.dataset.p);return}
+  const act=t.dataset.act,a=S.args||{};
+  const d=a.d&&A[a.d],u=d&&a.no&&d.units.find(x=>x.no===a.no);
+  switch(act){
+   case 'back':back();break;
+   case 'sec2':S.sec=2;render();break;case 'sec1':S.sec=1;render();break;
+   case 'mode':S.mode=t.dataset.m;render();break;
+   case 'browse':go('browse',{d:t.dataset.d,tab:t.dataset.t});break;
+   case 'openform':openForm(t.dataset.d,t.dataset.no);break;
+   case 'cexp':{const m=t.previousElementSibling,pv=m&&m.previousElementSibling;if(m&&m.classList.contains('cmore')){const open=m.hidden;m.hidden=!open;if(pv&&pv.classList.contains('cprev'))pv.hidden=open;t.textContent=open?'Show less ▴':'Show full text ▾';if(!open)t.closest('.panel').scrollIntoView({block:'nearest'})}break}
+   case 'pshare':sharePdf(t.dataset.f,t.dataset.n);break;
+   case 'pdl':sharePdf(t.dataset.f,t.dataset.n,1);break;
+   case 'pdfpick':S.args=Object.assign({},a,{pi:+t.dataset.i,page:undefined});render();break;
+   case 'opengz':closeSheet();go('browse',{d:a.d||S.lastAct,tab:'pdf',pi:+t.dataset.i});break;
+   case 'pzoom':if(PV){PV.zoom=Math.max(0.6,Math.min(2.5,PV.zoom+(+t.dataset.z)*0.25));const y=scrollY;S.args=Object.assign({},a,{noJump:1});render();scrollTo(0,y)}break;
+   case 'golib2':go('library',{sec:2});break;
+   case 'crhome':S.sec=+t.dataset.s;S.stack=[];if(['results','numres'].includes(S.view))go('home',{},false);else{S.bsec=+t.dataset.s;go('bhome',{},false)}break;
+   case 'bsec':S.bsec=+t.dataset.s;S.sec=S.bsec;render();break;
+   case 'compare':go('compare',{});break;case 'forms':go('forms',{});break;
+   case 'btab':S.args=Object.assign({},a,{tab:t.dataset.t});render();break;
+   case 'rdoc':{const id=t.dataset.d;let ds=(a.docs||[]).slice();if(!id)ds=[];else ds=ds.includes(id)?ds.filter(x=>x!==id):ds.concat(id);S.args=Object.assign({},a,{docs:ds});render();break}
+   case 'more':S.args=Object.assign({},a,{more:1});render();break;
+   case 'aa':openSheet(`<h4>Text</h4><div class="row"><button class="btn" data-act="qfs" data-v="-1" aria-label="Smaller text">A–</button><b class="f1" id="qfsv" style="text-align:center">${prefs.fs}px</b><button class="btn" data-act="qfs" data-v="1" aria-label="Larger text" style="font-size:18px">A+</button></div><div class="seg light">${['Compact','Normal','Relaxed'].map(l=>`<button class="${prefs.lh===l?'on':''}" data-act="qlh" data-v="${l}">${l}</button>`).join('')}</div><button class="btn" data-act="qset">More settings</button>`);break;
+   case 'qfs':prefs.fs=Math.max(13,Math.min(24,prefs.fs+(+t.dataset.v)));applyPrefs();$('#qfsv').textContent=prefs.fs+'px';break;
+   case 'qlh':prefs.lh=t.dataset.v;applyPrefs();t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));break;
+   case 'qset':closeSheet();go('settings',{});break;
+   case 'speak':speakIdx>=0?stopSpeak():speak(0);break;case 'stop':stopSpeak();break;
+   case 'rate':S.rate=S.rate===1.25?0.85:S.rate===0.85?1:1.25;t.textContent=S.rate+'×';try{speechSynthesis.cancel()}catch(x){}{const i=speakIdx;speakIdx=-1;setTimeout(()=>speak(Math.max(0,i)),80)}break;
+   case 'bm':{const k=d.id+'|'+u.no;const ex=saved.find(s=>s.k===k);saved=ex?saved.filter(s=>s!==ex):[{k,d:d.id,u:u.no,p:null,t:Date.now()},...saved];LS.set('saved',saved);toast(ex?'Removed from Saved':'Saved');render();break}
+   case 'share':shareSheet(d,u,null);break;
+   case 'pshare':{const p=S.para;closeSheet();shareSheet(A[p.d],A[p.d].units.find(x=>x.no===p.u),p.p);break}
+   case 'psave':{const p=S.para;const k=`${p.d}|${p.u}|${p.p}`;const hl=$('#phl').checked,note=$('#pnote').value.trim();saved=saved.filter(s=>s.k!==k);if(hl||note)saved.unshift({k,d:p.d,u:p.u,p:p.p,hl,note,t:Date.now()});LS.set('saved',saved);closeSheet();render();toast(hl||note?'Saved':'Removed');break}
+   case 'shcopy':copy(S.shareText,t);break;
+   case 'history':closeSheet();go('history',{d:a.d,no:a.no});break;
+   case 'sent':{const i=+t.dataset.i;const op=new Set(a.open||[]);op.has(i)?op.delete(i):op.add(i);a.open=[...op];S.args=a;const el=t.closest('.sacc');const q=a.hq&&S.lastQ?(S.lastQ.exact?[S.lastQ.q]:words(S.lastQ.q).map(stem)):null;el.dataset.open=op.has(i)?1:0;el.innerHTML=entryHtml(d,u,i,op.has(i),q,a.f);if(op.has(i)){const r=el.getBoundingClientRect();if(r.top<60||r.top>innerHeight*0.6)el.scrollIntoView({block:'start'})}break}
+   case 'sall':{a.open=t.dataset.v==='1'?u.parts.map((p,i)=>i).filter(i=>{const el=document.querySelector(`#rbody .sacc[data-i="${i}"]`);return !el||el.style.display!=='none'}):[];S.args=a;const y=scrollY;render();scrollTo(0,y);break}
+   case 'sorig':schedOrig(d,u,t.dataset.pg);break;
+   case 'glinked':go('glist',{under:d.id,no:u.no});break;
+   case 'cmpthis':{const T=DATA.compare||[];const ti=T.findIndex(x=>x.rules.some(r=>r.refs.some(f=>f.d===d.id&&f.u===u.no)));if(ti<0){toast('No comparison preset includes this '+d.label.toLowerCase()+' yet');break}const tp=T[ti];const me=tp.rules.find(r=>r.refs.some(f=>f.d===d.id&&f.u===u.no)).k;go('compare',{t:ti,on:[me,...tp.rules.map(r=>r.k).filter(k=>k!==me)].slice(0,3)});break}
+   case 'ctog':{const tp=(DATA.compare||[])[a.t||0];const avail=tp?tp.rules.map(r=>r.k):[];let on=(a.on||avail.slice(0,Math.min(3,avail.length))).slice();const k=t.dataset.k;on=on.includes(k)?on.filter(x=>x!==k):on.concat(k);S.args=Object.assign({},a,{on});render();break}
+   case 'ff':S.args={f:t.dataset.f};render();break;
+   case 'sf':S.args={f:t.dataset.f};render();break;
+   case 'unsave':saved=saved.filter(s=>s.k!==t.dataset.k);LS.set('saved',saved);render();break;
+   case 'expall':{const out=saved.map(s=>{const dd=A[s.d];if(!dd){const g=GUIDES.find(x=>x.id===s.d);return g?`${g.title}\n${g.url||''}`:''}const uu=dd.units.find(x=>x.no===s.u);return uu?unitText(dd,uu,s.p)+(s.note?`\nMy note: ${s.note}`:''):''}).join('\n\n---\n\n');copy(out);break}
+   case 'pm':prefs.mode=t.dataset.v;applyPrefs();render();break;
+   case 'pa':prefs.acc=t.dataset.v;prefs.mode='light';applyPrefs();render();break;
+   case 'fs':prefs.fs=Math.max(13,Math.min(22,prefs.fs+(+t.dataset.v)));applyPrefs();render();break;
+   case 'lh':prefs.lh=t.dataset.v;applyPrefs();render();break;
+   case 'reset':openSheet(`<h4>Clear my saved data?</h4><span class="t2">This removes saved rules, notes, highlights, recent searches, added PDFs and edits on this device.</span><div class="row"><button class="btn f1" data-act="close">Cancel</button><button class="btn red f1" data-act="doreset">Clear</button></div>`);break;
+   case 'doreset':['saved','recent','searches','hidden','meta','userdocs'].forEach(k=>{try{localStorage.removeItem('epr.'+k)}catch(x){}});saved=[];recent=[];searches=[];hidden=[];meta={};userDocs=[];prep();closeSheet();render();toast('Cleared');break;
+   case 'lsec':S.args={sec:+t.dataset.v};render();break;
+   case 'del':{const id=t.dataset.id;if(DATA.acts.some(x=>x.id===id)){toast('Built-in Acts and Rules cannot be deleted');break}const doc=DATA.acts.concat(DATA.guides,userDocs).find(x=>x.id===id);openSheet(`<h4>Delete this file?</h4><div>${esc((meta[id]||{}).title||doc.title)}</div><span class="t2">It will be removed from the app and from search.${doc.user?'':' A built-in document can be restored later from the Library.'}</span><div class="row"><button class="btn f1" data-act="close">Cancel</button><button class="btn red f1" data-act="dodel" data-id="${esc(id)}">Delete</button></div>`);break}
+   case 'gdel':{closeSheet();const b=document.createElement('button');b.dataset.act='del';b.dataset.id=t.dataset.id;document.body.appendChild(b);b.click();b.remove();break}
+   case 'dodel':{const id=t.dataset.id;if(DATA.acts.some(x=>x.id===id))break;if(userDocs.some(x=>x.id===id)){userDocs=userDocs.filter(x=>x.id!==id);LS.set('userdocs',userDocs)}else{hidden.push(id);LS.set('hidden',hidden)}saved=saved.filter(s=>s.d!==id);LS.set('saved',saved);prep();closeSheet();if(S.view==='greader'){S.stack=[];go('library',{sec:2},false)}else render();toast('Deleted');break}
+   case 'restore':hidden=hidden.filter(x=>x!==t.dataset.id);LS.set('hidden',hidden);prep();render();break;
+   case 'gtype':go('glist',{type:t.dataset.t});break;case 'gtag':go('glist',{tag:t.dataset.t});break;
+   case 'gt':S.args=Object.assign({},a,{type:t.dataset.t||undefined});render();break;
+   case 'gsort':S.args=Object.assign({},a,{sort:a.sort==='old'?'new':'old'});render();break;
+   case 'gv':S.args=Object.assign({},a,{v:t.dataset.v});render();break;
+   case 'acc':{const i=+t.dataset.i;S.args=Object.assign({},a,{open:(a.open??0)===i?-1:i});const y=scrollY;render();scrollTo(0,y);break}
+   case 'gsave':{const g=GUIDES.find(x=>x.id===a.id);const ex=saved.find(s=>s.d===g.id);saved=ex?saved.filter(s=>s!==ex):[{k:g.id,d:g.id,u:'',p:null,t:Date.now()},...saved];LS.set('saved',saved);toast(ex?'Removed from Saved':'Saved');render();break}
+   case 'gshare':{const g=GUIDES.find(x=>x.id===a.id);const txt=`${g.title}\n${g.type} · ${g.issuer}${g.date?' · '+g.date:''}${g.url?'\n'+g.url:''}`;S.shareText=txt;openSheet(`<h4>Share</h4><div class="pv">${esc(txt)}</div><div class="row"><button class="btn f1" data-act="shcopy">${ic('copy')}Copy text</button><a class="btn pri f1" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">WhatsApp</a></div>`);break}
+   case 'gedit':editSheet(t.dataset.g,false);break;
+   case 'eu-del':{const [dd,n]=t.dataset.v.split('|');S.edit.under=S.edit.under.filter(x=>!(x[0]===dd&&x[1]===n));t.remove();break}
+   case 'eu-add':{const dd=$('#e_ud').value;let n=$('#e_un').value.trim();if(/^sch/i.test(n))n='Schedule '+n.replace(/^sch\w*\.?\s*/i,'').toUpperCase();if(n&&!A[dd].units.some(x=>x.no===n)){toast(`${n} is not in ${A[dd].short}`);break}S.edit.under.push([dd,n]);$('#e_u').insertAdjacentHTML('beforeend',`<button class="chip on" data-act="eu-del" data-v="${dd}|${esc(n)}">${esc(A[dd].short)} ${esc(n)} ×</button>`);$('#e_un').value='';break}
+   case 'etag':{const v=t.dataset.v;S.edit.tags=S.edit.tags.includes(v)?S.edit.tags.filter(x=>x!==v):S.edit.tags.concat(v);t.classList.toggle('on');break}
+   case 'etag-add':{const v=$('#e_nt').value.trim();if(!v)break;if(!S.edit.tags.includes(v))S.edit.tags.push(v);$('#e_g').insertAdjacentHTML('beforeend',`<button class="chip on" data-act="etag" data-v="${esc(v)}">#${esc(v)}</button>`);$('#e_nt').value='';break}
+   case 'esave':{const E=S.edit;const m={title:$('#e_t').value.trim()||'Untitled',type:$('#e_y').value,date:$('#e_d').value.trim(),issuer:$('#e_i').value.trim(),ref:$('#e_r').value.trim(),under:E.under,tags:E.tags};
+     if(E.isNew){const g=Object.assign(E.payload,m);userDocs.push(g);if(!LS.set('userdocs',userDocs)){userDocs.pop();break}prep();closeSheet();go('greader',{id:g.id})}else{meta[E.id]=m;LS.set('meta',meta);prep();closeSheet();render();toast('Saved')}break}
+   case 'ocrstop':if(S.cancel)S.cancel.stop=true;break;
+   case 'close':closeSheet();break;
+   case 'bgclose':if(e.target===t)closeSheet();break;
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+fetch('data.json').then(r=>r.json()).then(j=>{DATA=j;prep();S.lastAct='pwm';render()}).catch(err=>{$('#view').innerHTML=`<div class="empty">Could not load the Rules data (${esc(err.message)}).</div>`});
+}
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script>
+</body>
+</html>
