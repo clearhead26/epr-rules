@@ -167,7 +167,7 @@ table.st{border-collapse:collapse;font-size:calc(var(--fs) - 2px);line-height:1.
 <div id="app"><div class="view" id="view"><div class="empty">Loading the Rules…</div></div></div>
 <nav class="tabs" id="tabs"></nav>
 <div id="layer"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="pdf.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -426,8 +426,8 @@ function browsePdf(d,a){const i=a.pi||0;const f=d.pdfs[i];
   <div class="pages" id="pdfpages" style="overflow-x:auto;align-items:center"></div>`}
 let PV=null;
 async function pdfView(a){const f=a.file?{f:a.file,page:1}:A[a.d||S.lastAct].pdfs[a.pi||0];const box=$('#pdfpages');if(!box)return;
-  try{if(!window.pdfjsLib)throw new Error('PDF viewer not loaded – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    const key=f.f;if(!PV||PV.key!==key){PV={key,doc:await pdfjsLib.getDocument(f.f).promise,zoom:PV?PV.zoom:1}}const doc=PV.doc;const n=doc.numPages;$('#pdfinfo').textContent=`${n} pages`;
+  try{if(!window.pdfjsLib)throw new Error('PDF viewer not loaded – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
+    const key=f.f;if(!PV||PV.key!==key){PV={key,doc:await pdfjsLib.getDocument({data:new Uint8Array(await(await fetch(f.f)).arrayBuffer())}).promise,zoom:PV?PV.zoom:1}}const doc=PV.doc;const n=doc.numPages;$('#pdfinfo').textContent=`${n} pages`;
     const W=Math.min(box.clientWidth-28,900)*PV.zoom;const first=await doc.getPage(1);const vp1=first.getViewport({scale:1});const H=W*vp1.height/vp1.width;
     box.innerHTML=Array.from({length:n},(_,k)=>`<div class="pg" data-n="${k+1}" style="width:${W}px;height:${H}px;background:#fff;box-shadow:0 2px 8px #0003;position:relative;flex:none"><span class="t2" style="position:absolute;top:6px;right:8px">${k+1}</span></div>`).join('');
     const drawn=new Set();const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;const k=+el.dataset.n;if(drawn.has(k))continue;drawn.add(k);
@@ -549,7 +549,7 @@ function editSheet(id,isNew,payload){const g=isNew?payload:GUIDES.find(x=>x.id==
 }
 // ---------- uploads ----------
 let PDFLIB=null;
-async function openPdf(file){if(!window.pdfjsLib)throw new Error('PDF reader did not load – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';return pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
+async function openPdf(file){if(!window.pdfjsLib)throw new Error('PDF reader did not load – check the internet connection once');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise}
 // Rebuild lines from positioned text: group by baseline, order left to right, add spaces only where there is a real gap
 async function pdfText(pdf,prog){const pages=[];for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const c=await pg.getTextContent();
   const its=c.items.filter(it=>it.str&&it.str.trim()!=='').map(it=>({s:it.str,x:it.transform[4],y:it.transform[5],h:Math.abs(it.transform[3])||it.height||10,w:it.width}));
