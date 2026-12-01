@@ -712,6 +712,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 fetch('data.json').then(r=>r.json()).then(j=>{DATA=j;prep();S.lastAct='pwm';render()}).catch(err=>{$('#view').innerHTML=`<div class="empty">Could not load the Rules data (${esc(err.message)}).</div>`});
 }
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}catch(e){}})}</script>
 </body>
 </html>
