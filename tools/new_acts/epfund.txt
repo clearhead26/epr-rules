@@ -1,0 +1,75 @@
+@id epfund
+@title Environmental (Protection) Fund Rules, 2026
+@short EP Fund
+@code EPF
+@kind Rules
+@label Rule
+@upto As notified, G.S.R. 35(E), dated 15th January, 2026 (in force from the date of publication); no amendments found as of December 2026
+@pdf Principal Rules – G.S.R. 35(E), 15.01.2026|pdf/g/epfund/00_Principal_GSR35E_2026-01-15.pdf|13|1
+@pdf Consolidated reference copy|pdf/epfund.pdf|1|0
+== PRE | Preamble & notification
+G.S.R. 35(E).— In exercise of the powers conferred by section 6 and section 25 of the Environment (Protection) Act, 1986 (29 of 1986), the Central Government in consultation with the Comptroller and Auditor-General of India, hereby makes the following rules, namely:-
+== R 1 | Short title and commencement
+(1) These rules may be called the Environmental (Protection) Fund Rules, 2026.
+(2) They shall come into force on the date of their notification in the official Gazette.
+== R 2 | Definitions
+(1) In these rules, unless the context otherwise requires, -
+(a) “Act” means the Environment (Protection) Act,1986 (29 of 1986);
+(b) “Administrator” means the Ministry of Environment, Forest and Climate Change or any body as notified by the Central Government;
+(c) “Competent Authority” means the Hon’ble Minister for Environment, Forest and Climate Change;
+(d) “Form” means a Form appended to these rules;
+(e) “Fund” means Environmental Protection Fund constituted in the Public Account of India under section 16 of the Act;
+(f) “Schedule” means a Schedule annexed to these rules;
+(g) “Year” means the financial year beginning on 1st April and ending on 31st March of the year immediately following.
+(2) The words and expressions used in these rules and not defined, but defined in the Act, shall have the same meanings respectively as assigned to them in the Act.
+== R 3 | Utilization of the amount of environmental protection fund
+(1) The fund shall be utilized for the following purposes, namely: -
+(a) installation, operation and maintenance of Environmental monitoring equipment for strengthening of environmental monitoring network;
+(b) development and upgradation of environmental laboratories including laboratory buildings and research infrastructure;
+(c) research relating to Clean Technologies;
+(d) assessment and remediation of environmental damages including remediation of contaminated sites;
+(e) capacity building and strengthening of State Environment Impact Assessment Authority, State Level Expert Appraisal Committee, Central Pollution Control Board, State Pollution Control Board, Pollution Control Committee, Commission for Air Quality Management and Urban Local Bodies;
+(f) development of Information Technology enabled systems and related equipment;
+(g) conducting studies as directed by various Courts and Tribunals;
+(h) projects related to awareness generation including through eco-clubs;
+(i) demonstration projects involving Innovative Technologies pertaining to environment protection;
+(j) measures for prevention, control and mitigation of Environmental Pollution;
+(k) administrative expenses (not exceeding five percent of the amount available in the fund in a financial year with the Central Government or State Government or Union territory Administration, as the case may be) relating to payment of salaries and other emoluments to the contractual staff and consultants deployed in the project management unit for administration of fund, necessary office equipment and furniture for the project management unit, payment of auditors and legal or other professional services:
+Provided that till sufficient funds are accrued in the Environment Protection Fund, the administrative expenses shall be met through respective government budgets; and
+(l) any other purpose as may be considered necessary by the Central Government as approved by the Competent Authority for the protection and betterment of environment.
+(2) The fund used in sub-rule (1) shall not be used for the following, namely :-
+(a) payment of medical expenses;
+(b) undertaking foreign visits;
+(c) construction of buildings for officers and offices;
+(d) purchase of furniture, office equipment, vehicles, fixtures including air conditioners and generator sets for Government offices.
+(3) The sanctioning authority for the Environmental Protection Fund shall be the Central Government or State Government or Union territory Administration for their shares of the fund, as the case may be.
+== R 4 | Amount to be credited in the Environmental Protection Fund under Section 16 of the Act
+The following sums shall be credited to the Fund, namely : -
+(a) The amount of penalty imposed under the Air (Prevention and Control of Pollution) Act, 1981 (14 of 1981), Water (Prevention and Control of Pollution) Act, 1974 (06 of 1974) and the Environment (Protection) Act, 1986 (29 of 1986);
+(b) Any other income, as per section 16(2) of the Act and approved by the Competent Authority, received in the Fund.
+== R 5 | Manner for crediting in the environmental protection fund
+(1) The payment of penalty as imposed under the Air (Prevention and Control of Pollution) Act, 1981(14 of 1981), the Water (Prevention and Control of Pollution) Act, 1974 (06 of 1974), the Environment (Protection) Act, 1986 (29 of 1986) and any other amount shall be made in the Environmental Protection Fund through the online Bharatkosh portal of the Central Government by crediting into the Consolidated Fund of India (CFI) and thereafter transferred to the Public Account of India under the Environmental Protection Fund as per the approved accounting procedure.
+(2) The Administrator shall remit 75% of the penalty collected in the Fund to the Consolidated Fund of the State of the concerned State and the Union territory, and 25% of the penalty shall be retained by the Centre.
+(3) On receipt of the fund from the Administrator, the respective Department dealing with environment issues of each State or Union territory shall credit the amount in a reserve fund under the Public Accounts of the State. The amount credited in the reserve fund created by the respective Department dealing with environment issues of the States or Union territory shall only be utilized as prescribed under rule 3 above and section 16 of the Act.
+== R 6 | Manner of administration of fund
+(1) The Environmental Protection Fund shall be monitored by a dedicated Project Management Unit that shall be created by the Central Government and the State Government or Union territory Administration, as the case may be.
+(2) The Project Management Unit shall be headed by an officer not below the rank of Joint Secretary to the Government of India or Secretary to the State Government, in a State and Union territory Administration as the case may be.
+(3) The concerned Project Management Unit shall maintain the detailed accounts related to the disbursal of the Environmental Protection Fund.
+(4) The concerned Project Management Unit shall maintain proper record of receipts.
+(5) The concerned Project Management Unit comprising of legal and financial consultants shall assist the respective Department dealing with environment issues of the Administrator or the State or Union territory in all matters incidental and ancillary thereto pertaining to smooth administration of the Fund.
+(6) The concerned Project Management Unit shall prepare the annual statement of accounts as per the Form II (a) for the Centre and Form II (b) for the respective State or Union territory and annual report as per Form III for the respective Central Government or State Government or Union territory Administration and submit to the Administrator.
+(7) All payments to the Fund shall be submitted along with Form I to the Administrator.
+(8) The State or Union territory at the end of every financial year shall submit details of the total funds received, its utilization, along with the balances available in the funds created by the respective States or Union territory, in the form of annual statement of accounts and annual report as per the format prescribed in Form II(b) and Form III annexed in these rules, respectively.
+== R 7 | Annual statement of accounts and annual report
+(1) The concerned annual statement of accounts as per Form II(a) for the Centre and Form II(b) for the State or Union territory of the Environmental Protection Fund as prescribed under this rule shall be finalised by the Administrator for the Centre and the concerned Department of the respective State government or Union territory Administration.
+(2) The Central Government shall finalise its annual report as per Form -III in relation to Environmental Protection Fund giving a full account of its activities defined under this act for each financial year, and shall be laid before each House of Parliament along with audit report given by the Comptroller and Auditor-General of India. In case of State Government or Union territory Administration, the same process shall be replicated and the reports be laid before the respective State Legislatures.
+(3) The State Government shall prepare its annual report as per Form -III in relation to Environmental Protection Fund giving a full account of its activities defined under this act for each financial year.
+== R 8 | Audit of Fund
+(1) The accounts of the Fund shall be audited by the Comptroller and Auditor- General of India at such intervals as may be specified by him and such audited accounts together with the audit report thereon shall be laid in the Parliament and State Legislature as the case may be.
+(2) The Administrator in case of the Central Government and concerned Department of the respective State Government or Union territory Administration shall have the powers to conduct internal audit at regular intervals of the Fund.
+== R 9 | Online portal
+Central Pollution Control Board shall develop and maintain an online portal for implementation of these rules, which shall be an exclusive interface between different authorities and stakeholders under these rules, once it becomes operational.
+== FORM Form I | Format for making payments to the Fund | Details of the payer, the order imposing the penalty and the payment made through Bharatkosh, submitted to the Administrator with every payment into the Fund. | 0:16 | 6(7)
+== FORM Form II(a) | Annual statement of accounts – Central Government | Year-end statement of the Fund kept by the Centre: opening balance, penalties added under each Act, shares disbursed to each State/UT, and use of the Centre's share by activity. | 0:17 | 6(6), 7(1)
+== FORM Form II(b) | Annual statement of accounts – State / Union territory | Year-end statement of the State or UT reserve fund: opening balance, allocation received from the Centre, and use of the funds by activity. | 0:19 | 6(6), 6(8), 7(1)
+== FORM Form III | Annual report – Centre / State / Union territory | Activity-wise report of amounts sanctioned and spent, implementing agency, and reasons for any shortfall or saving, for activities listed in rule 3. | 0:20 | 6(6), 6(8), 7(2), 7(3)

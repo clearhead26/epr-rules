@@ -1,0 +1,146 @@
+@id plirules
+@title Public Liability Insurance Rules, 1991
+@short PLI Rules
+@code PLIR
+@kind Rules
+@label Rule
+@upto S.O. 330(E), 15.05.1991, as amended by G.S.R. 596(E), 20.09.1991; G.S.R. 87(E), 06.02.1992; G.S.R. 391(E), 23.04.1993; and G.S.R. 772(E), 17.12.2024. Gazette copies of the amending notifications are not yet in the library.
+@pdf Rules as amended up to 1993 – S.O. 330(E), 15.05.1991 (Ministry copy)|pdf/g/plirules/00_Principal_SO330E_1991-05-15_MoEF-copy.pdf|1|1
+@pdf Consolidated reference copy|pdf/plirules.pdf|1|0
+@note 1|Clause (aa) inserted by the Public Liability Insurance (Amendment) Rules, 2024, G.S.R. 772(E), dated 17.12.2024.|
+@note 2|Clause (ca) inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 3|The words ““Fund” means the Public Liability Insurance Fund established” substituted for “‘Fund’ means a fund established” by G.S.R. 391(E), dated 23.04.1993 (w.e.f. 29.04.1993).|0
+@note 4|Clause (da) inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 5|Rule 3 substituted by G.S.R. 772(E), dated 17.12.2024. Earlier it read: “3. Application for relief.— An application for claim for relief shall be made to the Collector in Form I.”|0
+@note 6|Rule 3A inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 7|Rule 5A inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 8|Sub-rule (1) substituted by G.S.R. 391(E), dated 23.04.1993 (w.e.f. 29.04.1993). Earlier it read: “(1) An owner of the category specified in section 4(3) of the Act shall, with the prior approval of the Central Government, create and establish a fund by depositing with the State Bank of India or any of its subsidiaries or any nationalised bank, a public liability insurance fund of that owner.”|0
+@note 9|Rule 8 inserted by G.S.R. 596(E), dated 20.09.1991.|0
+@note 10|Rule 9 (inserted by G.S.R. 596(E), dated 20.09.1991) substituted by G.S.R. 772(E), dated 17.12.2024. Earlier, notice was to be given in writing in Form II, with copies to the Central Board (or delegated body) and the Ministry of Environment and Forests for a Union territory; to the State Board, the State Government and the Ministry for a State; and to the District Collector for a District; by registered post acknowledgment due, the sixty days being reckoned from first receipt by any of those authorities.|0
+@note 11|Rule 10 inserted by G.S.R. 87(E), dated 06.02.1992.|0
+@note 12|Sub-rule (1) substituted by G.S.R. 772(E), dated 17.12.2024. Earlier it read: “(1) Subject to the provisions of sub-section (2A) of section 4 of the Act, the maximum aggregate liability of the insurer to pay relief under an award to the several claimants arising out of an accident shall not exceed rupees five crores and in case of more than one accident during the currency of the policy or one year, whichever is less, shall not exceed rupees fifteen crores in the aggregate.”|0
+@note 13|Sub-rule (4) inserted by G.S.R. 391(E), dated 23.04.1993 (w.e.f. 29.04.1993).|0
+@note 14|Sub-rule (5) inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 15|Rule 11 inserted by G.S.R. 87(E), dated 06.02.1992.|0
+@note 16|The words “An owner unless exempted under sub-section (3) of section 4 of the Act shall contribute” substituted for “An owner shall contribute” by G.S.R. 391(E), dated 23.04.1993 (w.e.f. 29.04.1993).|0
+@note 17|Rules 12 to 16 inserted by G.S.R. 772(E), dated 17.12.2024.|
+@note 18|Forms I and II substituted by the First Schedule (Forms I to VII) and the Second Schedule by G.S.R. 772(E), dated 17.12.2024. The earlier Form I (application for compensation) and Form II (notice under section 18(b)) are in the Ministry copy PDF.|0
+== PRE | Preamble & notification
+S.O. 330(E).— In exercise of the powers conferred by section 23 of the Public Liability Insurance Act, 1991, the Central Government hereby makes the following rules, namely:—
+== R 1 | Short title and commencement
+(1) These rules may be called the Public Liability Insurance Rules, 1991.
+(2) These rules shall come into force on the date of their publication in the Official Gazette.
+== R 2 | Definitions
+In these rules, unless the context otherwise requires,—
+(a) “Act” means the Public Liability Insurance Act, 1991 (6 of 1991);
+[[1]]{(aa) “adjudicating officer” means an officer appointed under section 15A of the Act;}
+(b) “Advisory Committee” means the committee constituted by the Central Government in accordance with section 21 of the Act called the Public Liability Insurance Advisory Committee (PLIAC);
+(c) “Authorised physician” means any person registered under any Central Act or State Act providing for the maintenance of a register of medical practitioners or in any area where no such last mentioned Act is in force, any person declared by State Government by notification in the Official Gazette to be a qualified medical practitioner;
+[[2]]{(ca) “form” means a form set out in the First Schedule appended to these rules;}
+(d) [[3]]{“Fund” means the Public Liability Insurance Fund established} and maintained by an owner in accordance with the proviso to sub-section (3) of section 4 of the Act;
+[[4]]{(da) “Schedule” means a Schedule appended to these rules;}
+(e) words and expressions used in these rules but not defined and defined in the Act shall have the meanings respectively assigned to them in the Act.
+== R 3 | Application for claim for relief or restoration of property
+[[5]]{(1) An application for claim for relief or restoration of property under section 6 of the Act shall be made to the Collector in Form I.}
+[[5]]{(2) An application for claim for restoration of the property may also be filed by a person who holds an interest in the affected public property, and who can demonstrate a direct and substantial connection with that property.}
+== R 3A | Allocation of funds from Environmental Relief Fund for restoration of environmental damage
+[[6]]{(1) The Central Pollution Control Board or State Pollution Control Board as the case may be, shall make an application for allocation of funds from the Environmental Relief Fund to the Central Government for restoration of the damage in Form II.}
+[[6]]{(2) The Central Government shall, upon receipt of an application under sub-rule (1) scrutinise the extent of the damage caused and determine the amount to be allocated from the Environmental Relief Fund for restoration of such damage and issue an order in Form III.}
+[[6]]{(3) The amount of the Funds allocated for restoration of damage shall not exceed ten percent of the amount available in the Environmental Relief Fund.}
+[[6]]{(4) The Central Pollution Control Board and the State Pollution Control Board shall maintain proper accounts and records of the allocation and utilisation of funds, and shall submit annual reports to the Central Government containing the details of the progress of restoration of damage and funds so utilised.}
+[[6]]{(5) The Central Government shall monitor the utilisation of funds allocated from the Environmental Relief Fund for the restoration of the damage under sub-section (9) of section 7 of the Act.}
+== R 4 | Documents that may be required
+The claim application shall be made to the Collector in Form I accompanied by such of the following documents as may be applicable:—
+(i) Certificate of an authorised physician regarding disability or injury or illness caused by the accident;
+(ii) Death certificate and/or post-mortem report in the case of a fatal accident;
+(iii) Certificate of the employer regarding loss of wages due to temporary or partial disability, with proof of hospitalisation for a period exceeding three days and certificate about the date of birth or age of victim;
+(iv) Medical bills and receipts;
+(v) Certificate of cost of repairs or replacement of private property damaged by the accident;
+(vi) Any other documents which may have relevance to the claim.
+== R 5 | Powers of Collector
+(1) The Collector may follow such summary procedure for conducting an inquiry on an application for relief under the Act, as he thinks fit.
+(2) The Collector shall have all the powers of a Civil Court for the following purposes, namely:—
+(a) summoning and enforcing the attendance of any person and examining him on oath;
+(b) requiring the discovery and production of documents;
+(c) receiving evidence on affidavits;
+(d) subject to the provisions of sections 123 and 124 of the Indian Evidence Act, 1872 (1 of 1872), requisitioning any public record or document or copy of such record or document from any office;
+(e) issuing commissions for the examination of witness or documents;
+(f) dismissing an application for default or proceeding ex parte;
+(g) setting aside any order of dismissal of any application for default or any order passed by it ex parte;
+(h) inherent powers of a Civil Court as saved under section 151 of the Code of Civil Procedure, 1908 (5 of 1908).
+== R 5A | Publication of right to claim for relief by the industrial unit
+[[7]]{In case any accident occur in any industrial unit, the industrial unit shall publicise among the affected persons regarding their right to claim for relief under the Act and these rules.}
+== R 6 | Establishment and administration of Fund
+[[8]]{(1) An owner seeking exemption under sub-section (3) of section 4 of the Act, shall with the prior approval of the Central Government create and maintain a Fund for an amount of rupees 5 crores or for an amount equal to the paid up capital of the undertaking handling hazardous substances, whichever is less, in the State Bank of India or any of its subsidiaries or any nationalised Bank, and which will be available readily for meeting the liability of that owner under the Act.}
+(2) The Fund to be created shall be utilised for the purpose of meeting the liability arising out of any claim awarded against the owner who has created the fund and to discharge the amount awarded by the Collector.
+(3) The Fund shall be operated by an Administrator to be nominated by the owner. The owner shall notify the nomination of the Administrator to the Central Government.
+== R 7 | Miscellaneous
+(1) The Collector shall maintain a register of the application for relief or claim petitions, and a register of awards and payment made thereunder.
+(2) These registers shall be kept open to public inspection from 11.00 a.m. to 1 p.m. and 2 p.m. to 5 p.m. on every working day.
+(3) On a request from a concerned person, the Collector shall supply a copy of or extract from any particulars entered in the registers mentioned above to be a true copy or extract thereof.
+(4) A copy of or extract from the register(s) of the Collector as certified under the hand of the Collector or any officer authorised to act in this behalf shall in all legal proceedings be admissible as evidence as of equal validity with the original.
+== R 8 | Directions
+[[9]]{(1) Any direction issued under section 12 shall be in writing.}
+[[9]]{(2) The direction shall specify the nature of action to be taken and the time within which it shall be complied with by any owner, person, officer, authority or agency to whom such direction is given.}
+[[9]]{(3) The owner, person, officer, authority or agency to whom any direction is sought to be issued, shall be served with a copy of the proposed direction and shall be given an opportunity of not less than fifteen days from the date of service of the notice to file, with an officer designated in this behalf, the objections, if any, to the issue of the proposed direction.}
+[[9]]{(4) The Government shall within a period of forty-five days from the date of receipt of the objections, or from the date up to which an opportunity is given to the owner, person, officer, authority or agency to file objections, whichever is earlier after considering the objections, if any, received from the owner, person, officer, authority or agency sought to be directed and for reasons to be recorded in writing, confirm, modify or decide not to issue the proposed direction.}
+[[9]]{(5) In a case where the Government is of the opinion that in view of the likelihood of a grave injury to the public it is not expedient to provide an opportunity to file objections against the proposed direction, it may, for reasons to be recorded in writing, issue directions without providing such an opportunity.}
+[[9]]{(6) Every notice or direction required to be issued under this rule shall be deemed to be duly served—}
+[[9]]{(a) where the person to be served is a company, if the document is addressed in name of the company, at its registered office or at its principal office or place of business, and is either,— (i) sent by registered post; or (ii) delivered or affixed at some conspicuous part of the premises at its registered office or at the principal office or place of business;}
+[[9]]{(b) where the person to be served is an officer serving in Government, if the document is addressed to the person and a copy thereof is endorsed to his Head of the Department and also to the Secretary to the Government, as the case may be, incharge of the Department in which, for the time being, the business relating to the Department, in which the officer is employed, is transacted and is either,— (i) sent by registered post; or (ii) is given or tendered to him;}
+[[9]]{(c) in any other case, if the document is addressed to the person to be served, and— (i) is given or tendered to him; or (ii) if such person cannot be found, is affixed on some conspicuous part of his last known place of residence or business, or is given or tendered to some adult member of his family or is affixed on some conspicuous part of the land or building, if any, to which it relates; or (iii) is sent by registered post to that person.}
+[[9]]{Explanation.—For the purpose of this rule,— (a) “company” means any body corporate and includes a firm or other association of individuals; (b) “a servant” not a member of the family.}
+== R 9 | Manner of giving notice
+[[10]]{(1) Any person may give notice of his intention to make a complaint of an alleged offence under clause (b) of section 18 of the Act in Form IV through registered speed post or electronic mail.}
+[[10]]{(2) Notice referred to in sub-rule (1) may be given,—}
+[[10]]{(a) to the Central Pollution Control Board or to the Secretary to the Government of India in the Ministry of Environment, Forest and Climate Change, in case the offence is committed in Union territory;}
+[[10]]{(b) to the State Pollution Control Board or to the Secretary of the State Government in charge of the Department of Environment and Forest, in case offence is committed in the State.}
+[[10]]{(3) The period of sixty days mentioned in clause (b) of section 18 of the Act shall be reckoned from the date the notice is first delivered to the authorities mentioned above.}
+== R 10 | Extent of liability
+[[12]]{(1) The maximum aggregate of the insurance policy under sub-section (2A) of section 4 of the Act shall not exceed two hundred and fifty crore rupees and in case of more than one accident during the currency of insurance policy or one year, whichever is less, shall not exceed five hundred crore rupees in the aggregate.}
+[[11]]{(2) In awarding relief under the Act, the Collector shall ensure that the insurer's maximum liability under the Insurance Policy does not exceed the limits stipulated in sub-rule (1).}
+[[11]]{(3) Any award for relief which exceeds the amount payable under the Insurance Policy shall be met from the Relief Fund and in case the award exceeds the total of the amount of insurance and the Relief Fund, the amount which falls short of such sum payable shall be met by the owner.}
+[[13]]{(4) Notwithstanding anything contained in sub-rule (3), where an owner is exempted under sub-section (3) of section 4 of the Act, he shall be liable to discharge all the claims arising out of an accident.}
+[[14]]{(5) The owner shall be liable to reimburse such amount, or provide such other relief for the loss or damage under sub-section (1) of section 3 of the Act as specified in the Schedule to these rules.}
+== R 11 | Contribution of owner to the Environmental Relief Fund
+(1) [[16]]{An owner unless exempted under sub-section (3) of section 4 of the Act shall contribute} to the Environmental Relief Fund a sum equal to the premium payable to the insurer.
+[[15]]{(2) Every contribution to the Environmental Relief Fund under sub-rule (1) shall be payable to the insurer, together with the amount of premium.}
+[[15]]{(3) The contribution received by the insurer shall be remitted as per the scheme under section 7A of the Act.}
+== R 12 | Complaint
+[[17]]{The Central Pollution Control Board and State Pollution Control Boards, through their authorized officers, or any other person, may file a complaint in Form V through electronic means or speed post or by hand to the adjudicating officer regarding any contravention committed under sections 14, 15 and 17 of the Act.}
+== R 13 | Manner of holding inquiry
+[[17]]{(1) The adjudicating officer, within thirty days from the date of receipt of the complaint, shall issue a notice in Form VI to such person requiring him to show cause within such periods as may be specified in the notice, not being less than fifteen days from the date of service of notice, why an inquiry should not be held against him.}
+[[17]]{(2) Every notice under sub-rule (1) shall indicate the nature of contravention alleged to have been committed.}
+[[17]]{(3) After considering the cause, if any, shown by such person, if the adjudicating officer is of the opinion that an inquiry should be held, he shall issue a notice requiring the appearance of that person personally or through a legal representative duly authorised by him on such date as may be fixed in the notice.}
+[[17]]{(4) On the date fixed, the adjudicating officer shall explain to the person proceeded against or his authorised legal representative, the contravention committed by such person and the provision of the Act in respect of which contravention is alleged to have been committed.}
+[[17]]{(5) The adjudicating officer shall give an opportunity to such person to produce such documents or evidence under Form VII as he may consider relevant to the inquiry and if necessary, the hearing may be adjourned to a future date and in taking such evidence the adjudicating officer shall not be bound to observe the provisions of the Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023).}
+[[17]]{(6) If any person fails, neglects or refuses to appear as required under sub-rule (3) before the adjudicating officer, the adjudicating officer may proceed with the inquiry in the absence of such person after recording the reasons for doing so.}
+[[17]]{(7) If, upon consideration of the evidence produced before the adjudicating officer, the adjudicating officer is satisfied that the person has committed the contravention, he may, by order in writing, impose such penalty under the Act as he considers reasonable.}
+[[17]]{(8) Every order made under sub-rule (7) shall specify the provision of the Act in respect of which contravention has been committed and shall contain the reasons for imposing the penalty.}
+[[17]]{(9) A copy of the order made under this rule and all other copies of proceedings shall be supplied free of cost to the complainant and the person against whom the inquiry was held.}
+[[17]]{(10) The adjudicating officer shall complete the proceeding within six months from the issuance of the notice to the opposite party.}
+[[17]]{(11) A notice or an order issued under these rules shall be served on the person against whom an inquiry is held, in any of the following manner, namely:—}
+[[17]]{(i) by delivering or tendering it to that person or his authorised representative; or}
+[[17]]{(ii) by sending it to the person through electronic means or by registered post or speed post to the address of his place of residence or his last known place of residence or the place where he carried on or last carried on, business or personally works or last worked for gain; or}
+[[17]]{(iii) if it cannot be served in the manner specified under clauses (i) or (ii), by affixing it on the outer door or some other conspicuous part of the premises in which that person resides or is known to have last resided or carried on business or personally works or has worked for gain.}
+== R 14 | Transfer of complaint
+[[17]]{(1) If the adjudicating officer is of the view or it is made to appear that he does not have jurisdiction to entertain the complaint under these rules, he shall transfer the matter to the adjudicating officer concerned within fifteen days of the receipt of such complaint or information made available to him, after reasons to be recorded in writing.}
+[[17]]{(2) The adjudicating officer to whom such case is transferred shall proceed with the inquiry from the stage it is transferred to him.}
+== R 15 | Extension of time
+[[17]]{The adjudicating officer may, for reasons to be recorded in writing, where there is a reasonable cause for the delay or failure to act, extend any period specified in these rules till such period as he considers reasonable.}
+== R 16 | Order and penalties
+[[17]]{(1) Every order under these rules, shall be dated, signed and communicated to all the parties.}
+[[17]]{(2) All sums realised by way of penalties under the Act shall be credited to the Environmental Relief Fund.}
+== SCH First Schedule | Forms | See rules 2(ca), 3, 3A, 9, 12 and 13
+[[18]]{Form I – Form of application for relief or restoration of property [see rule 3(1)]: applicant and affected-party details, details of the accident (damage to private property, or death or injury to a person other than a workman), estimated financial loss, description of the accident and damage, documents attached (medical certificate, property damage claimed, proof of employment and wages, others), police station and medical practitioner details, and the applicant's affirmation.}
+[[18]]{Form II – Form of application for allocation of funds from the Environmental Relief Fund [see rule 3A(1)]: filed by CPCB or a SPCB, with purpose of allocation, assessed environmental damage, estimated fund requirement and its breakdown, documents, and details of the unit, chemical, site, accident and jurisdiction.}
+[[18]]{Form III – Sanction order [see rule 3A(2)]: sanction of an amount from the Environmental Relief Fund to CPCB/SPCB for restoration of environmental damage, with copies to the Fund Manager and the Board.}
+[[18]]{Form IV – Form of notice [see rule 9]: notice under clause (b) of section 18 of the Act of the intention to file a complaint, with details of the alleged offender and documentary evidence.}
+[[18]]{Form V – Complaint to the adjudicating officer [see rule 12]; Form VI – Notice by the adjudicating officer to show cause [see rule 13(1)]; Form VII – Documents or evidence produced in the inquiry [see rule 13(5)].}
+== SCH Second Schedule | Relief for loss or damage | See rule 10(5)
+[[18]]{Reimbursement of medical expenses incurred in each case and other reliefs shall be as follows:—}
+[[18]]{(a) death due to fatal accidents, the relief will be Rs. 5,00,000/- per person in addition to reimbursement of medical expenses, if any, incurred on the person up to a maximum of Rs. 1,50,000/-;}
+[[18]]{(b) permanent total or permanent partial disability, the relief will be— (i) reimbursement of medical expenses incurred, if any, up to a maximum of Rs. 25,000/- in each case; and (ii) cash relief on the basis of percentage of disablement as certified by a registered medical practitioner in case of total permanent disability will be Rs. 5,00,000/-;}
+[[18]]{(c) loss of wages due to temporary partial disability which reduces the earning capacity of the victim, a fixed monthly relief will be actual amount not exceeding Rs. 25,000/- per month up to a maximum of 3 months in case the victim has been hospitalised for a period exceeding 3 days and is above 16 years of age;}
+[[18]]{(d) damage to private property, relief will be an amount not exceeding Rs. 50,00,000/- depending on the actual damage in each case;}
+[[18]]{(e) other injury or sickness, reimbursement of amount not exceeding Rs. 25,000/- of actual amount in each case.}

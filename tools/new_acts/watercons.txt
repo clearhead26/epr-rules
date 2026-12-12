@@ -1,0 +1,249 @@
+@id watercons
+@title Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Guidelines, 2025
+@short Water Consent
+@code WCG
+@kind Guidelines
+@label Para
+@upto As amended up to G.S.R. 63(E), dated 23.01.2026 (in force from 27.01.2026, date of Gazette publication)
+@pdf Principal Guidelines – G.S.R. 85(E), 30.01.2025|pdf/g/watercons/00_Principal_GSR85E_2025-01-30.pdf|32|1
+@pdf Amendment – G.S.R. 63(E), 23.01.2026|pdf/g/watercons/01_Amendment_GSR63E_2026-01-23.pdf|1|1
+@pdf Consolidated reference copy|pdf/watercons.pdf|1|0
+@note 1|Clause (ba) inserted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 2|Clause (ea) inserted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 3|Substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. It earlier appeared as clause (i) of sub-paragraph (1): “(i) The words and expression used but not defined in these guidelines and defined in the Act or rules shall have the meaning respectively assigned to them in Act and rules.”|1
+@note 4|Paragraph 3 substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(1) Every application for consent to establish or operate an industrial unit under section 25 of the Act shall be made in the Form set out under the First Schedule and shall contain the particulars of the industrial unit and such other particulars as set out in the Form and also shall be accompanied by the fee as specified by state government or Union Territory Administration, as the case may be in accordance with provisions of para 5 of these guidelines. (2) Every application under section 25 of the Act shall be provided five per cent rebate on fees for submitting application for renewal of consent to operate four months prior to the expiry of the validity period. (3) Every consent renewal application under section 25 of the Act shall be liable to pay late fee, at the rate specified in the Table below: [Table – one time additional fee as late fee: between 120–45 days of the validity, 25% of the fee; between 45 days to till the validity, 50% of the fee; after expiry of validity, 100% the fee.]”|1
+@note 5|Sub-paragraph (3) substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(3) The consent to operate shall be valid for a period of- (a) five years, in case of industrial unit of red category; (b) ten years, in case of industrial unit of orange category; (c) fifteen years, in case of industrial unit of green category. (d) Additional two years, in case of blue category”|1
+@note 6|Sub-paragraph (1) substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(1) The fee for consent to establish or operate shall be specified by the state government or union territory administration which shall not be more than that specified in the second schedule.”|1
+@note 7|The words “the State Government” substituted by “the State Government in consultation with State Board” by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 8|Paragraph 6 substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(1) On receipt of an application for consent, the State Board may depute any of its officers, accompanied by such other officers as may be necessary, to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential. (2) The officer referred to in sub-paragraph (1), for that purpose, may inspect any place or premises where solid, liquid or gaseous emission from the chimney or fugitive emissions from any location within the premises are discharged, and such officer may require the applicant or the occupier to furnish to him any plans, specifications or other data relating to control equipment or systems or any part thereof that he considers necessary. (3) The officer referred to in sub-paragraph (1) shall, before visiting any of the premises of the applicant, give notice to the applicant of his intention to do so. (4) The applicant shall furnish to such officer all information and provide all facilities for inspection as reasonably may be necessary. (5) The officer referred to in sub-paragraph (1) may, before or after carrying out the inspection, require the applicant to furnish him orally or in writing such additional information or clarification or to produce before him such document as he may consider necessary for the purpose of investigation of the application and may for that purpose summon the applicant or his authorised agent to the office of the State Board.”|1
+@note 9|Paragraph 7 (including its heading) substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “Common Consent and authorization for hazardous and other wastes. – A single-step procedure shall be adopted for granting consent under section 25 of the Act along with authorization under the Hazardous and other wastes (Management and Transboundary movement) Rules, 2016, as amended from time to time, for managing hazardous and other wastes.”|1
+@note 10|In Sl. No. 1, column (2), the words “or refusal” omitted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “Grant or refusal of consent to establish”.|1
+@note 11|Sl. No. 3 and the entries against it substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier they read: “3 – Grant or refusal of renewal of consent or expansion or amendment – Red 120, Orange 60, Green 30”.|1
+@note 12|Paragraph 9 substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(1) Restrictions on establishing an industrial unit at a location may be imposed taking into account the technological and scientific developments that have taken place in industrial planning and manufacturing process in order to protect the sensitive areas, such as national parks, sanctuaries, wetlands and archaeological monuments. (2) The industrial unit shall comply with respective criteria fixed by the Central Government or the State Government or the Union territory Administration, as the case may be. (3) While establishing an industrial plant, the following minimum distance shall be maintained, namely:- (a) from the nearest boundary of surface water body (flood plain/ HFL/Red line) as per the revenue records in case of industrial unit of- (i) red category, beyond five hundred meters; (ii) orange category, (A) with effluent generation, beyond seventy-five meters; (B) without effluent generation, beyond thirty meters; (iii) green category, beyond thirty meters; (b) from the settlement, educational institute, worship place, archaeological monuments, national park, reserve forest, heritage site, in case of industrial unit of - (i) red category, beyond five hundred meters; (ii) orange category, beyond two hundred meters; (iii) green category, beyond one hundred meters. (c) The State Board shall ensure that other laws, rules, and regulations, and notifications are complied with by the industrial plant. (d) The natural or storm drain passing through the location of industrial unit shall not be disturbed.”|1
+@note 13|Sub-paragraph (4) substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(4) On receipt of an application for consent, the State Board may depute any of its officers, accompanied by such other officers as may be necessary, to visit and inspect any location, place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential.”|1
+@note 14|Words inserted after “sub-paragraph (4)” by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 15|Sub-paragraph (7) inserted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 16|Sub-paragraph (3) substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(3) On receipt of an application for consent to operate, the State Board may depute any of its officers, accompanied by such other officers as may be necessary, to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential.”|1
+@note 17|Words inserted after “sub-paragraph (3)” by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 18|Sub-paragraph (6) omitted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(6) Consent to operate granted shall specify the validity period of the consent.”|1
+@note 19|Paragraph 12 omitted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “Renewal of consent to operate. – (1) Every application for renewal of the consent to operate under section 25 of the Act shall be made in Form II and shall contain the particulars of the following and also shall be accompanied by fee for renewal of the consent to operate, namely:- (a) compliance report of conditions stipulated in the consent to operate (b) compliance report of the conditions stipulated in the environment clearance, if applicable (c) submission of Environmental Statement as specified under the Environment (Protection) Rules, 1986; (d) submission of annual returns as specified under the Hazardous and Other Wastes (Management and Transboundary Movement) Rules, 2016; and (e) declaration on no change in the manufacturing process, production capacity, pollution load, emissions. (2) On receipt of an application for renewal of the consent to operate, the State Board may depute any of its officers, accompanied by such other officers as may be necessary, to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential. (3) Consent to operate shall be granted with following conditions under sub-section (4) of the section 25 of the Act, based on the report made under sub- paragraph (2), namely:- (i) the control equipment of such specifications as approved by the State Board shall be operated in the premises where the industry is carried on; (ii) the existing control equipment, if any, shall not be altered or replaced without the approval of the State Board; (iii) the control equipment referred to in clause (i) or clause (ii) shall be kept at all times in good running condition; (iv) outlet, wherever necessary, of such specifications as approved by the State Board shall be operated and maintained in the premises; and shall be connected to online continuous emission monitoring system, as applicable. (4) The conditions referred to in sub-paragraph (3) shall be complied with within such period as the State Board may fix in this behalf. (5) Renewal of Consent granted shall specify the validity period of the consent.”|1
+@note 20|The words “or refuse the renewal of the consent expiry” omitted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 21|The words “non-payment of any fee,” substituted by “non-payment of any prescribed fee,” by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 22|Paragraph 16 substituted by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “(1) The Central Board, in consultation with the State Boards, develop an online portal for the purposes of these guidelines, preferably within six months, and not later than one year from the date of notification of these guidelines. (2) After the portal is operational, all applications for grant of consent under section 25 of the Act, its renewal, verification, site inspection, refusal or cancellation, shall be processed and disposed of only through such portal, in all states and union territories. (3) Till the portal becomes operational, applications for grant of consent under section 25 of the Act, including its renewal, verification, site inspection, refusal or cancellation may be processed through the existing arrangement in accordance with these guidelines. (4) The portal shall act as a single point data repository with respect to management and implementation of these guidelines. (5) The Central Board may charge five per cent of the fee received with applications for consent to establish and operate, as service fee which shall be credited to the fund of the Central Pollution Control Board in accordance with the section 36 of the Act.”|1
+@note 23|In the First Schedule, by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026: (i) in Form II, the words “or renewal of consent” omitted; (ii) in Part A: General, against S. No. 1.2, the entries “Expansion/Renewal/ Validity Extension/ Transfer” substituted by “Expansion/ Transfer”; (iii) under “Mandatory Documents to be enclosed for grant of Consent to Operate”, in paragraph 3, the words “and renewal” omitted. The form pages in the PDF are as originally published; read them with these changes.|1
+@note 24|Note inserted after clause (g) by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026.|1
+@note 25|The words “of consent as given in para 4(3)” substituted by “in accordance with sub-paragraph (1) of paragraph 5 of these guidelines.” by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026. Earlier it read: “The fee for obtaining consent to operate shall not be more than that determined by multiplying annual fee of consent and period of consent as given in para 4(3) of these guidelines.”|1
+== PRE | Preamble & notification
+G.S.R. 85(E).—In exercise of the powers conferred by section 27A of the Water (Prevention and Control of Pollution) Act, 1974 (6 of 1974), the Central Government, after consultation with Central Pollution Control Board, hereby makes the following guidelines, namely: -
+[This text incorporates the amendments made by the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Amendment Guidelines, 2026, G.S.R. 63(E), dated 23.01.2026, published in the Gazette on 27.01.2026 and in force from that date.]
+@chapter Chapter 1 – Preliminary
+== R 1 | Short title and commencement
+(1) These guidelines may be called the Control of Water Pollution (Grant, Refusal or Cancellation of Consent) Guidelines, 2025.
+(2) They shall come into force on the date of their publication in the Official Gazette.
+== R 2 | Definitions
+(1) In these guidelines, unless the contest otherwise requires, -
+(a) "Act" means the Water (Prevention and Control of Pollution) Act, 1974;
+(b) "Central Board" means the Central Pollution Control Board constituted under section 3 of the Water (Prevention and Control of Pollution) Act, 1974 (6 of 1974);
+[[1]]{(ba) ‘Registered Environment Auditor’, means Environment Auditor as defined under the Environment Audit Rules, 2025;}
+(c) “Fee” means fee charged by State Boards for granting consent to establish or operate,
+(d) "Form" means a form set out under the First Schedule appended to these rules,
+(e) ‘Industrial Unit’ means industry, operation or process, or treatment and disposal system.
+[[2]]{(ea) ‘online portal’, means the unified consent and authorization management portal;}
+(f) ‘Red’, ‘Orange’, ‘Green’ and ‘Blue’ are categories of industrial sectors / activities as categorised by Central Pollution Control Board from time to time.
+(g) “Schedule” means a Schedule appended to these guidelines;
+(h) “State Board” includes the Union Territory Pollution Control Committee.
+[[3]]{(2) The words and expression used but not defined in these guidelines and defined in the Act or rules shall have the meaning respectively assigned to them in Act and rules.}
+@chapter Chapter 2 – Application For Consent And Fees
+== R 3 | Form of application for consent and fees
+[[4]]{Every application for consent to establish or operate an industrial plant under section 25 of the Act shall be made in the Form set out under the First Schedule and shall contain the particulars of the industrial plant and such other particulars as set out in the Form and also shall be accompanied by the fee as specified by state government or Union territory Administration, as the case may be in accordance with provisions of para 5 of these guidelines.}
+== R 4 | Validity period of consent
+(1) The consent to establish shall be valid for a period of five years from the date it is granted.
+(2) The validity period of five years may be extended by a maximum period of two years, if an application is made in this regard, thereby making the total period of validity seven years from the date of grant of consent to establish.
+[[5]]{(3) Once granted, the consent to operate shall continue to remain valid till it is cancelled in accordance with the provisions of paragraph 13 of these guidelines.}
+== R 5 | The fee for Consent
+[[6]]{(1) The State Government or Union territory Administration may determine one-time fee for consent to operate for any duration of period of 5 to 25 years as may be applied for by the Project Proponent:}
+[[6]]{Provided that the Project Proponent shall have to pay such fee for further extension of period from 5 to 25 years, after the expiry of such period for which one-time fee has been paid earlier.}
+(2) The amount of fee specified under the Second Schedule is the upper limit of such fee and [[7]]{the State Government in consultation with State Board} may prescribe any lower amount of fee in this regard and there shall be no lower limit for fee, which may be of any level.
+(3) The amount of fee shall not be increased by more than ten per cent from the existing amount of fee within the limit prescribed in para 5(1) and shall not be increased more than once in two years:
+Provided that the amount of fee may be reduced any number of times.
+== R 6 | Procedure for making enquiry on application for consent
+[[8]]{(1) On receipt of an application for consent, the State Board may depute any of its officers to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential or the concerned Project Proponent may engage the services of Registered Environment Auditor for visiting any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such Registered Environment Auditor are essential.}
+[[8]]{(2) The officer of the State Board referred to in sub-paragraph (1), for that purpose, may inspect any place or premises where solid, liquid or gaseous emission from the chimney or fugitive emissions from any location within the premises are discharged, and such officer may require the applicant or the occupier to furnish to him any plans, specifications or other data relating to control equipment or systems or any part thereof that he considers necessary.}
+[[8]]{(3) The Registered Environment Auditor referred to in sub-paragraph (1), for that purpose, may visit any place or premises where solid, liquid or gaseous emission from the chimney or fugitive emissions from any location within the premises are discharged, and such Registered Environment Auditor may require the applicant or the occupier to furnish to him any plans, specifications or other data relating to control equipment or systems or any part thereof that he considers necessary.}
+[[8]]{(4) The officer referred to in sub-paragraph (1) shall, before visiting any of the premises of the applicant, give notice to the applicant of his intention to do so.}
+[[8]]{(5) The applicant shall furnish to such officer all information and provide all facilities for inspection as reasonably may be necessary.}
+[[8]]{(6) For the purpose of enabling a State Board to perform any of its functions including the functions conferred on it by or under this guideline, the State Board may engage Registered Environment Auditor in accordance with the Environment Audit Rules, 2025, and its amendments from time to time.}
+[[8]]{(7) For Micro and Small units located in Industrial Estates or Industrial area duly notified by the State Government / Union Territory Administration or the concerned local body, consent to establish shall be deemed to be granted once the self-certified application is submitted in Form-I by the concerned Project Proponent.}
+== R 7 | Consolidated Consent and Authorization for Hazardous and Other Wastes
+[[9]]{A single-step procedure shall be adopted for granting consent under section 25 of the Act along with authorization under various Waste Management Rules notified under the Environment (Protection) Act, 1986, as may be applicable.}
+== R 8 | Period for granting consent
+(1) Every application under section 25 of the Act shall be granted or refused consent from the date of receipt of application in all respects within the period specified in the table below:
+| Sl. No. | Application | Period (in days) – Red | Orange | Green
+| (1) | (2) | (3) | (4) | (5)
+| 1 | Grant [[10]]{} of consent to establish | 60 | 45 | 30
+| 2 | Grant or refusal of consent to operate, first time | 90 | 60 | 30
+| [[11]]{3} | [[11]]{Grant or refusal of consent to operate for expansion or amendment} | [[11]]{90} | [[11]]{60} | [[11]]{30}
+(2) In case the application for consent is not decided by the State Board within the period specified under sub-paragraph (1), the case shall be referred to State Level Monitoring Committee constituted under paragraph 15 which shall dispose of the application within thirty days from the date of its receipt.
+(3) In case of an application falling under sub-paragraph (2), the Member Secretary of the State Board shall present the case before the Committee.
+(4) While deciding on such application, the Committee shall look into causes of delay in grant or refusal of the consent and recommend appropriate disciplinary action where the reasons of delay are not justified and the State Board shall comply with such decision. The Committee may also recommend presenting the case for contravention of the Act before concerned adjudicating officer under section 45B of the Act.
+@chapter Chapter 3 – Criteria For Establishment Of Industrial Plant
+== R 9 | Procedure for selection of location
+[[12]]{Specific and /or General conditions related to establishing a new industrial unit at a location along with the appropriate environment safeguards and/ or mitigation measures, in view of site condition on the ground shall be imposed, in the case of an industrial unit requiring Environment Clearance (EC), by the concerned Expert Appraisal Committee (EAC) at the Central /State level, and in other cases, by the concerned State Board.}
+@chapter Chapter 4 – Grant, Refusal Or Cancellation Of Consent
+== R 10 | Grant of consent to establish
+(1) Every application for consent to establish an industrial unit under section 25 of the Act shall be made in Form I and shall contain the particulars of the industrial unit and also shall be accompanied by the fee for new plant and in case of expansion, modernisation, change of products or process before commissioning of the industrial plant.
+(2) The industrial unit shall comply with criteria relating to location specified under paragraph 9.
+(3) No industrial unit shall be allowed to set up in non-conforming areas or restricted or prohibited areas.
+[[13]]{(4) On receipt of an application for consent, the State Board may depute any of its officers to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential or the concerned Project Proponent may engage the services of Registered Environment Auditor for visiting any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such Registered Environment Auditor are essential.}
+(5) Consent shall be granted with following conditions under sub- section (4) of section 25 of the Act, based on the report made under sub-paragraph (4) [[14]]{by the officer deputed by the State Board or by the Registered Environment Auditor engaged by the Project Proponent, as the case may be}, namely: -
+(i) the control equipment of such specifications as the State Board may approve shall be installed and operated in the premises where the industry is proposed to be carried on;
+(ii) the control equipment shall be kept at all times in good running condition;
+(iii) the outlet, wherever necessary, of such specifications as the State Board may approve in this behalf shall be established in such premises; and
+(iv) such other conditions as the State Board, may specify in this behalf.
+(6) The conditions referred to in sub-paragraph (5) shall be complied with within such period as the State Board may fix in this behalf.
+[[15]]{(7) For Micro and Small units located in Industrial Estates or Industrial area duly notified by the State Government or Union territory Administration or the concerned local body, consent to establish shall be deemed to be granted once the self-certified application is submitted in Form-I by the concerned Project Proponent.}
+== R 11 | Grant of consent to operate
+(1) Once the industrial unit established with the requisite pollution control system and ready to operate, the occupier is required to obtain consent to operate.
+(2) Every application of consent to operate an industrial unit under section 25 of the Act shall be made in Form II and shall contain the particulars of the following and also shall be accompanied by fees for grant of consent to operate, with the following reports, namely: -
+(a) Compliance report of conditions stipulated in the consent to establish;
+(b) Compliance report of the conditions stipulated in the environment clearance, if applicable.
+[[16]]{(3) On receipt of an application for consent, the State Board may depute any of its officers to visit and inspect any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such officer are essential or the concerned Project Proponent may engage the services of Registered Environment Auditor for visiting any place or premises under the control of the applicant or the occupier, for verifying the correctness or otherwise of the particulars furnished in the application or for obtaining such further particulars or information, which in the opinion of such Registered Environment Auditor are essential.}
+(4) Consent to operate shall be granted with following conditions under sub-section (4) of the section 25 of the Act, based on the report made under sub- paragraph (3) [[17]]{by the officer deputed by the State Board or by the Registered Environment Auditor engaged by the Project Proponent, as the case may be}, namely:-
+(i) the control equipment of such specifications as approved by the State Board shall be operated in the premises where the industry is carried on;
+(ii) the existing control equipment, if any, shall not be altered or replaced without the approval of the State Board;
+(iii) the control equipment referred to in clause (i) or clause (ii) shall be kept at all times in good running condition;
+(iv) outlet, wherever necessary, of such specifications as approved by the State Board shall be operated and maintained in the premises; and shall be connected to online continuous emission monitoring system, as applicable.
+(5) The conditions referred to in sub-paragraph (4) shall be complied with within such period as the State Board may specify in this behalf.
+[[18]]{}
+== R 12 | Renewal of consent to operate [omitted]
+[[19]]{}
+== R 13 | Refusal and cancellation of consent
+(1) The State Board may cancel such consent before expiry of the period for which it is granted [[20]]{} if the conditions subject to which such consent has been granted are not fulfilled.
+(2) The consent may be refused or cancelled on any of the following grounds, namely: -
+(i) the industrial unit does not satisfy the criteria relating to location of such industrial plant;
+(ii) non-compliance of conditions of such consent;
+(iii) non-compliance of the conditions under the prior environment clearance;
+(iv) variation in their process and its operations;
+(v) non-compliance of the effluent discharge standards and failure to upgrade the control equipment or any other prescribed equipment, etc.;
+(vi) non-compliance of court directions, guidelines, notifications and standard operating procedures;
+(vii) accidental discharges of effluent or emission causing grave injury to the environment or human health;
+(viii) occurrence of accident resulting in damage to the existing systems and environment;
+(ix) [[21]]{non-payment of any prescribed fee,} environmental compensation or bank guarantee as may be required under any law for the time in force;
+(x) industrial unit is proposed or set up in a prohibited area;
+(xi) submission of incomplete information or false information or concealment of any material facts pertaining to the industrial plant;
+(xii) violations of the provisions of any other applicable rules and regulations.
+(3) Before refusing or cancelling a consent, a reasonable opportunity of being heard shall be given to the person concerned.
+(4) The reasons for refusal or cancellation of the consent shall be recorded in writing and duly communicated to the person to whom the consent is refused with necessary directions, as deemed fit.
+@chapter Chapter 5 – Monitoring Committee
+== R 14 | National Level Monitoring Committee
+(1) A monitoring committee at national level consisting of the following members shall oversee and monitor the implementation of these guidelines, namely: -
+(a) Additional Secretary or Joint Secretary to the Government of India in the Ministry of Environment, Forests and Climate Change, dealing with the Act-Chairman;
+(b) Member Secretary of the Central Board – Member secretary
+(c) Member Secretaries of five State Boards to be nominated by the Central Government by rotation for three years -Member.
+(d) any other member as may be co-opted by the committee with the approval of the central government.
+(2) The monitoring committee shall have at least one meeting in every quarter of the year.
+== R 15 | State Level Monitoring Committee
+(1) A monitoring committee at state level consisting of the following members shall oversee and monitor the implementation of these guidelines, namely: -
+(a) Secretary to the State Government in-charge of the Department of Environment of the State or Union territory- Chairman;
+(b) Member Secretary of the State Board- Member,
+(c) An officer of the state Environment Department nominated by state Government – Member Secretary
+(d) Regional Director of the Central Board having jurisdiction - Member.
+(2) The monitoring committee shall also dispose of the matters presented before it.
+(3) The monitoring committee shall have at least one meeting in every calendar month.
+@chapter Chapter 6 – Miscellaneous
+== R 16 | Portal for implementation of these guidelines
+[[22]]{(1) The Central Board, in consultation with the State Boards, shall develop an online portal for the purposes of these guidelines, preferably within six months, and not later than one year from the date of notification of these guidelines.}
+[[22]]{(2) After the portal is operational, all applications for grant of consent under section 25 of the Act, verification, site inspection, refusal or cancellation, shall be processed and disposed of only through such portal, in all states and union territories.}
+[[22]]{(3) Till the portal becomes operational, applications for grant of consent under section 25 of the Act, including verification, site inspection, refusal or cancellation may be processed through the existing arrangement in accordance with these guidelines.}
+[[22]]{(4) The portal shall act as a single point data repository with respect to management and implementation of these guidelines.}
+[[22]]{(5) The Central Board may charge five per cent of the fee received with applications for consent to establish and operate, as service fee which shall be credited to the fund of the Central Pollution Control Board in accordance with the section 36 of the Act.}
+== R 17 | Additional conditions
+The State Board may incorporate additional conditions in the consent in accordance with local conditions and policies, but shall not relax any of the conditions or standards specified in these guidelines.
+== R 18 | Violations
+In case of failure to comply with any of the provisions of these guidelines, the person in violation shall be liable to action under provisions of the Act.
+@chapter
+== FORM Form I | Application for consent to establish | Application form (First Schedule) for consent to establish under section 25: Part A general details, plant and process, pollution control, and the list of mandatory documents. [[23]]{} | 0:37 | 3, 10(1), 6(7)
+== FORM Form II | Application for consent to operate | Application form (First Schedule) for consent to operate under section 25, with compliance reports and mandatory documents. Since 2026 it is no longer used for renewal, because consent to operate now stays valid until cancelled. | 0:45 | 3, 11(2)
+== SCH Second Schedule | Fees for consent | See paragraphs 3 and 5 | 0:54
+A. Annual Fees applicable for Consent:
+1. Capital investment slabs. - The Capital Investment slabs are as follows: -
+(a) Rs. 1 Crore and below
+(b) Exceeding Rs. 1 Crore but not exceeding Rs. 10 Crore
+(c) Exceeding Rs. 10 Crore but not exceeding Rs.50 Crore
+(d) Exceeding Rs. 50 Crore but not exceeding Rs.250 Crore
+(e) Exceeding Rs. 250 Crore but not exceeding Rs.500 Crore
+(f) Exceeding Rs. 500 Crore but not exceeding Rs.1000 Crore
+(g) Exceeding Rs. 1000 Crore
+[[24]]{Note: - “Capital Investment” means the investment made on fixed assets i.e. Land, Buildings including Staff Quarters, Guest House etc. within industrial premises (or) townships, plants and machinery or equipment including the cost of investment on pollution control without depreciation. The running Operation and Maintenance cost and other revenue expenditure shall not be included under this head. In case of an industry operating in lease land and / or building or any other assets, ten times the annual lease value is to be taken as equivalent as land cost in Capital Investment (or) Guidance Value of property / land, whichever is higher.}
+2. Annual Fee for Industrial units. – (a) The annual fee for grant of consent is determined based on the capital investment and categorization of the industrial unit, using the following formula, as follows: - CF = CI * SF * PIF, where CF : Annual Fee for consent (in Rs.); CI : Capital Investment (in Rs.); SF : Scale Factor (based on Capital Investment); PIF : Pollution Index Factor (based on category).
+(b) The Scale Factor (SF) according to capital investment slabs is as under: -
+| S. No. | Capital Investment | SF
+| (1) | (2) | (3)
+| (i) | Rs. 1 Crore and below | 0.100%
+| (ii) | Exceeding Rs. 1 Crore but not exceeding Rs.10 Crores | 0.080%
+| (iii) | Exceeding Rs. 10 Crores but not exceeding Rs.50 Crores | 0.060%
+| (iv) | Exceeding Rs. 50 Crores but not exceeding Rs.250 Crores | 0.040%
+| (v) | Exceeding Rs. 250 Crores but not exceeding Rs.500 Crores | 0.030%
+| (vi) | Exceeding Rs. 500 Crores but not exceeding Rs.1000 Crores | 0.020%
+| (vii) | Exceeding Rs. 1000 Crores | 0.010%
+(c) The Pollution Index Factor (PIF) based on categorization of Industry is as under: -
+| S. No. | Category of Industrial | PIF
+| (1) | (2) | (3)
+| (i) | Green | 1.00
+| (ii) | Orange | 1.50
+| (iii) | Red | 2.00
+(d) The maximum annual fee of the preceding slab shall serve as the base fee for the next slab, with the Scale Factor (SF) applicable on the difference amount. The details are as under: - Annual Fee (CF) = Max. fee of the preceding slab + {(Diff. of CI) * SF * PIF}
+(e) The minimum annual fee for grant of consent shall be Rs.5,000, Rs. 7,500 and Rs. 10,000 for Green, Orange and Red Category industry / activity respectively.
+3. Annual Fee for local bodies and infrastructure projects (residential and others). - (a) The capital investment for the purpose of determining annual fee for consent to establish w.r.t. infrastructure projects, as covered under the notification of the Government of India number S.O.1533 (E), dated the 14th September, 2006, as amended from time to time, shall be based on the capital investment during the establishment phase. This includes Residential (Standalone Apartment / complexes), Layouts, Integrated projects, Commercial Complex, Office Complex, Education Institutions, Township and Local Body including Water Supply and Sewerage Board. The annual fee for Consent to Establish shall be calculated using the formula adopted for the industrial units, as above at para. 2 above.
+(b) The annual fee for consent to operate of the projects at sub para (a) above, shall be based on the quantity of sewage generated / handled, as given below: -
+| S. No. | Sewage generated /handled | Annual Fee for Consent to Operate – Local Bodies and Residential (Rs.) | Other than Residential (Rs.)
+| (1) | (2) | (3) | (4)
+| 1 | Up to 10 KLD | 5,000 | 7,500
+| 2 | Above 10 - 50 KLD | 15,000 | 22,500
+| 3 | Above 50 - 100 KLD | 25,000 | 37,500
+| 4 | Above 100 - 300 KLD | 35,000 | 52,500
+| 5 | Above 300 - 500 KLD | 55,000 | 82,500
+| 6 | Above 500 - 1 MLD | 65,000 | 97,500
+| 6 | Above 1 to 5 MLD | 75,000 | 1,12,500
+| 7 | Above 5 to 10 MLD | 1,00,000 | 15,00,00
+| 8 | Above 10 MLD to 25 MLD | 2,00,000 | 30,00,00
+| 9 | Above 25 MLD | 4,00,000 | 60,00,00
+4. Annual Fees for mining projects. – (a) The annual fee for grant of consent for mining project / activity will be determined based on the consented capacity of the mineral to be mined, the type of mineral, the mining area, and the type of mining. The fee shall be calculated using the following formula - CF = CC * MF * AF * TMF, where CF: Annual Consent fees (in Rs.); CC: Consented Capacity of Mineral to be mined (in Tonne / Annum); MF: Mineral Factor (based on type of Mineral); AF: Area Factor (in Rs. based on mining area); TMF: Type of Mining Factor (based on type of mining).
+Note: Minimum fees: Rs. 5,000 per annum
+(b) The Mineral Factor (MF) based on type of mineral mined are:
+| S. No. | Minerals | Mineral Factor (MF)
+| 1 | Manganese, Chromite, Steatite, Barites, Mica, Gold, Uranium, Silver, Copper, Lead, Zinc | 1.0
+| 2 | Iron, Bauxite, Coal | 0.8
+| 3 | Dolomite, Limestone, Gypsum, Feldspar, Garnet, Quartz, Silica State Stone, Bentonite, Pyropylite, Graphite, Phosphorite, Clays – China, White, Fire and Ball | 0.6
+| 4 | Other minerals such as stone quarry, Granite, Marble, River Sand / River bed material etc. | 0.4
+(c) The Area Factor (AF) based on mining area:
+| S. No. | Lease hold area in ha | Area Factor (AF)
+| 1 | Up to 5 | 1.0
+| 2 | Above 5 to 25 | 1.2
+| 3 | Above 25 to 100 | 1.4
+| 4 | Above 100 to 500 | 1.6
+| 5 | Above 500 | 1.7
+(d) The Type of Mining Factor (TMF) based on types of mining:
+| S. No. | Types of Mining | Types of Mining Factor (TMF)
+| 1 | Open cast mining | 1.25
+| 2 | Underground mining | 1.00
+5. Annual Fees for coffee pulping activities. - (a) The annual fee for coffee pulping shall be determined on the basic fee and pulping factor, taking into account the types of pulping (i.e. wet and dry pulping) irrespective of capacity of operation, as it is a seasonal production. The fees is calculated using the following formula - CF = BF * PF, where CF: Fee (in Rs); BF: Basic Fee (i.e. Rs. 2,500 per annum); PF: Pulping Factor (based on type of pulping).
+(b) The Pulping Factor (PF) based on the type of pulping:
+| S. No. | Types of Pulping | Pulping Factor (PF)
+| 1 | Wet pulping | 1.25
+| 2 | Dry pulping | 1.00
+6. Annual Fees for Aqua Culture activities. – The annual fee for aqua culture shall be determined based on the lease hold area, and the fees as follows : -
+| S. No. | Lease hold area | Fees (Rs.)
+| 1 | Up to 5 Ha | Nil
+| 2 | Between 5 to 25 Ha | 5,000
+| 3 | Above 25 to 100 Ha | 25,000
+| 4 | More than 100 Ha | 1,00,000
+7. Annual Fees for establishment having diesel generator as the only source. For any industrial unit having diesel generator set as the only source of air pollution, the annual fee will be as under-
+| S. No. | Rating of diesel generator set | Fee (Rs.)
+| 1 | > 250 KVA | Nil
+| 2 | 250 KVA to <500 KVA | 1,000
+| 3 | 500 KVA to <1 MVA | 2,000
+| 4 | >1 MVA | 5,000
+8. Incentives to industrial units. - The industrial units that adopt environmental conservation measures to reduce water, air and land pollutions, conserve natural resources (resource consumption per unit production) and undertake voluntary initiatives without directions of the Central Board or State Board to protect the environment using best technologies, cleaner technology, achieving levels below the national or location specific standards, shall be identified. Further Incentives may be given by the State Board after consulting the Central Board.
+B. Fee for consent to Establish: The fee for obtaining consent to establish shall not exceed twice the annual fee of consent as prescribed in this Schedule.
+C. Fee for consent to operate: The fee for obtaining consent to operate shall not be more than that determined by multiplying annual fee of consent and period [[25]]{in accordance with sub-paragraph (1) of paragraph 5 of these guidelines.}
