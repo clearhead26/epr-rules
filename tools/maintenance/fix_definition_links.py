@@ -1,5 +1,6 @@
 # Re-points every dotted-word definition link in data.json at the paragraph that actually defines the term.
-# Usage: python3 tools/maintenance/fix_definition_links.py EPR_app_pwa/data.json [--write]
+# Usage: python3 tools/maintenance/fix_definition_links.py EPR_app_pwa/data.json [--write | --check]
+# --check exits with an error if any link is out of line (used by the GitHub check).
 import json, re, sys
 path = sys.argv[1]
 write = '--write' in sys.argv
@@ -61,3 +62,6 @@ print('changed', changed); print('unresolved', unresolved)
 if write:
     out = json.dumps(D, ensure_ascii=False, separators=(',', ':'))
     open(path, 'w', encoding='utf-8').write(out)
+if '--check' in sys.argv and (changed or unresolved):
+    print('Definition links are out of line. Run this script with --write and commit the result.')
+    sys.exit(1)

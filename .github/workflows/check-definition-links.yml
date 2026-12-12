@@ -1,0 +1,16 @@
+name: Check definition links
+on:
+  push:
+    paths: ['EPR_app_pwa/data.json', 'tools/maintenance/**']
+  pull_request:
+    paths: ['EPR_app_pwa/data.json', 'tools/maintenance/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Every dotted word must point at its own definition
+        run: python3 tools/maintenance/fix_definition_links.py EPR_app_pwa/data.json --check

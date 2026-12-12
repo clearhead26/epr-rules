@@ -200,6 +200,17 @@ async function copy(txt,btn){try{await navigator.clipboard.writeText(txt);toast(
 const stem=w=>w.length>4?w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,''):w;
 const words=s=>(s.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]);
 let VOC=new Map();
+/* Find a term's definition by its text (‘term’ means …), not by a stored paragraph number, so edits to the rule text cannot misalign it. The stored position is only a fallback. */
+function defLookup(d,key){
+  d._dp=d._dp||{};if(d._dp[key])return d._dp[key];
+  const [ui,pi,term,pj]=d.defs[key],t=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');
+  const strict=new RegExp(`[“"‘']\\s*${t}\\s*[”"’'],?\\s*(?:means|includes|shall mean|shall include|shall have the meaning|has the meaning|have the meaning)`,'i'),loose=new RegExp(`[“"‘']\\s*${t}\\s*[”"’']`,'i');
+  const order=[d.units[ui],d.units[ui-1],d.units[ui+1]].concat(d.units.filter(u=>/efinition/.test(u.title)),d.units.filter(u=>(u.parts||[]).some(p=>/efinition/.test(p.h||''))),d.units).filter(Boolean);
+  let hit=null;
+  for(const re of [strict,loose]){for(const u of order){const p=u.paras.find(p=>re.test(plain(p.text)));if(p){hit={u,p};break}}if(hit)break}
+  if(!hit){const u=d.units[ui];const p=u&&(pj!=null?((u.parts||[])[pj]||{b:[]}).b[pi]:u.paras[pi]);if(p)hit={u,p}}
+  return d._dp[key]=hit&&{u:hit.u,text:hit.p.text,term};
+}
 function prep(){
   ACTS=DATA.acts.concat(userDocs.filter(d=>d.section===1).filter(d=>!hidden.includes(d.id)));
   GUIDES=DATA.guides.concat(userDocs.filter(d=>d.section===2)).filter(d=>!hidden.includes(d.id)).map(g=>Object.assign({},g,meta[g.id]||{}));
@@ -630,7 +641,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act],[data-go],[data-tab],[data-q],[data-g],[data-fn],[data-def],#rbody p');if(!t)return;
   if(t.dataset.tab){S.stack=[];if(t.dataset.tab==='home'){go('home',{},false)}else if(t.dataset.tab==='browse'){S.bsec=S.sec||1;go('bhome',{},false)}else go(t.dataset.tab,{},false);return}
   if(t.dataset.fn){const d=A[S.args.d];openSheet(`<h4>Amendment note ${t.dataset.fn}</h4><div style="font-size:15px">${esc(d.notes[t.dataset.fn])}</div>${gzLinks(d,t.dataset.fn)}<button class="btn" data-act="history">See all changes in this ${esc(d.label.toLowerCase())}</button>`);return}
-  if(t.dataset.def){const d=A[S.args.d];const [ui,pi,term,pj]=d.defs[t.dataset.def];const u=d.units[ui];const dp=pj!=null?((u.parts||[])[pj]||{b:[]}).b[pi]:u.paras[pi];openSheet(`<span class="kick">Definition · ${esc(unitLabel(d,u))}</span><h4>“${esc(term)}”</h4><div style="font:16px/1.55 'Source Serif 4',serif">${esc(plain(dp?dp.text:''))}</div><button class="btn" data-go="${d.id}|${esc(u.no)}">Open ${esc(unitLabel(d,u))} – ${esc(u.title)} ›</button>`);return}
+  if(t.dataset.def){const d=A[S.args.d];const r=defLookup(d,t.dataset.def);if(!r){toast('Definition not found');return}const {u,term}=r;openSheet(`<span class="kick">Definition · ${esc(unitLabel(d,u))}</span><h4>“${esc(term)}”</h4><div style="font:16px/1.55 'Source Serif 4',serif">${esc(plain(r.text))}</div><button class="btn" data-go="${d.id}|${esc(u.no)}">Open ${esc(unitLabel(d,u))} – ${esc(u.title)} ›</button>`);return}
   if(t.dataset.go){closeSheet();const [d,no]=t.dataset.go.split('|');{const uu=A[d]&&A[d].units.find(x=>x.no===no);if(uu&&uu.kind==='form'){openForm(d,no);return}}if(t.dataset.hq&&S.view==='results')S.lastQ={q:S.args.q,exact:S.args.exact};openUnit(d,no,t.dataset.path||null,t.dataset.hq);return}
   if(t.dataset.q){if(S.view==='results'){S.args=Object.assign({},S.args,{q:t.dataset.q});render()}else doSearch(t.dataset.q);return}
   if(t.dataset.g&&!t.dataset.act){closeSheet();go('greader',{id:t.dataset.g,hq:t.dataset.hq||''});return}
