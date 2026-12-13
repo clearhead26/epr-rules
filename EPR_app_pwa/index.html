@@ -186,7 +186,7 @@ const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">$
 const LS={get(k,d){try{const v=localStorage.getItem('epr.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('epr.'+k,JSON.stringify(v));return true}catch(e){toast('Could not save on this device (storage full or blocked).');return false}}};
 let DATA=null,ACTS=[],GUIDES=[],A={};
 const S={view:'home',sec:1,mode:'rule',stack:[]};
-let prefs=LS.get('prefs',{mode:'light',acc:'teal',fs:16,lh:'Normal'});
+let prefs=LS.get('prefs',{mode:'reader',acc:'teal',fs:16,lh:'Normal'});/* first visit opens in Reader theme; a user's own choice is kept once saved */
 let saved=LS.get('saved',[]),recent=LS.get('recent',[]),searches=LS.get('searches',[]),hidden=LS.get('hidden',[]),meta=LS.get('meta',{}),userDocs=LS.get('userdocs',[]);
 const FONTS=[['Source Serif 4','serif'],['Merriweather','serif'],['Lora','serif'],['Noto Serif','serif'],['PT Serif','serif'],['Libre Baskerville','serif'],['Crimson Pro','serif'],['Inter','sans-serif'],['Roboto','sans-serif'],['Open Sans','sans-serif'],['Lato','sans-serif'],['Noto Sans','sans-serif'],['Atkinson Hyperlegible','sans-serif']];
 function loadFont(f){if(!f||f==='Inter'||f==='Source Serif 4')return;const id='gf-'+f.replace(/\W/g,'');if(document.getElementById(id))return;const l=document.createElement('link');l.id=id;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.appendChild(l)}
